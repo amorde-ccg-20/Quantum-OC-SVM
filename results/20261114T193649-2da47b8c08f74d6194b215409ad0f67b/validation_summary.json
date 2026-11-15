@@ -1,0 +1,33 @@
+{
+  "run_id": "20261114T193649-2da47b8c08f74d6194b215409ad0f67b",
+  "export_scope": "training_and_validation_through_selection",
+  "mean_val_ap": 0.8380475052253803,
+  "converged": true,
+  "selected_kernel": 0,
+  "selected_svm": 0,
+  "trials": 1,
+  "kernel_timings": [
+    {
+      "split": "split_0",
+      "part": "train",
+      "shape": [
+        200,
+        200
+      ],
+      "seconds": 222.73238580004545,
+      "compile_seconds": 134.44120919826673,
+      "simulate_seconds": 69.74363950121915
+    },
+    {
+      "split": "split_0",
+      "part": "val",
+      "shape": [
+        550,
+        200
+      ],
+      "seconds": 1352.0053929999704,
+      "compile_seconds": 804.529479504854,
+      "simulate_seconds": 433.31942119961604
+    }
+  ]
+}

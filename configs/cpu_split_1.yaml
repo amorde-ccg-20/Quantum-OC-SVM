@@ -1,0 +1,44 @@
+source: quantum
+quantum: quantum.yaml
+quantum_grid:
+  n_features: [30]
+  n_qubits: [30]
+  scale.kind: [none]
+  scale.clip: [false]
+  scale.bandwidth: [0.25]
+  map.kind: [angle]
+  map.reps: [1]
+  map.entanglement: [none]
+  map.options:
+    - axes: [y]
+      gate: cx
+      hadamard: false
+  backend.kind: [aer]
+  backend.method: [matrix_product_state]
+  backend.mode: [exact]
+  backend.shots: [null]
+  backend.noise: [[]]
+  backend.options:
+    - device: CPU
+      precision: double
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+      matrix_product_state_max_bond_dimension: null
+      matrix_product_state_truncation_threshold: 0.0
+  kernel.kind: [fidelity]
+  kernel.gamma: [null]
+  kernel.observables: [[]]
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+svm_grid: {}
+splits:
+  - id: split_1
+    data: ../data/split_1/split_1.npz
+    matrices: null
+cache: ../cache
+output: ../runs
+test: false

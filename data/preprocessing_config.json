@@ -1,0 +1,17 @@
+{
+ "drop_time": false,
+ "log_amount": true,
+ "n_components": null,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "steps": [
+  "log1p(Amount)",
+  "StandardScaler fitted on train only",
+  null
+ ],
+ "label": "Class: 1 = fraud (positive), 0 = legitimate",
+ "angles": "X_*_angles: min-max to [0, pi] using train min/max, clipped"
+}

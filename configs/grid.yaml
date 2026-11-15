@@ -1,0 +1,15 @@
+quantum:
+  n_qubits: [10, 15, 20, 30]
+  map.kind: [angle, zz, pauli]
+  map.options.axes:
+    - [y]
+    - [x]
+  map.reps: [1, 2, 3]
+  map.entanglement: [none, linear, circular]
+  scale.bandwidth: [0.05, 0.1, 0.25, 0.5, 1.0, 2.0]
+  kernel.kind: [fidelity, projected]
+  backend.mode: [exact, sampled]
+  backend.shots: [1024, 4096, 8192]
+  backend.noise: [none, backend-derived]
+svm:
+  nu: [0.01, 0.025, 0.05, 0.1, 0.2, 0.5]

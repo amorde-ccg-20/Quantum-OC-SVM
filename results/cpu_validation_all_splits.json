@@ -1,0 +1,99 @@
+{
+  "experiment": "CPU Ry fidelity baseline",
+  "scope": "validation_only",
+  "split_0_metrics_reused": true,
+  "new_runs_executed_concurrently": true,
+  "new_run_seconds": {
+    "split_1": 2120.916328500025,
+    "split_2": 2113.2065574000007
+  },
+  "quantum": {
+    "n_features": 30,
+    "n_qubits": 30,
+    "scale": {
+      "kind": "none",
+      "range": [
+        0.0,
+        3.141592653589793
+      ],
+      "clip": false,
+      "bandwidth": 0.25
+    },
+    "map": {
+      "kind": "angle",
+      "reps": 1,
+      "entanglement": "none",
+      "layout": null,
+      "options": {
+        "axes": [
+          "y"
+        ],
+        "gate": "cx",
+        "hadamard": false
+      }
+    },
+    "backend": {
+      "kind": "aer",
+      "mode": "exact",
+      "method": "matrix_product_state",
+      "shots": null,
+      "seed": 42,
+      "batch": 8,
+      "optimize": 1,
+      "max_memory_mb": 4096,
+      "noise": [],
+      "noise_model": null,
+      "options": {
+        "device": "CPU",
+        "precision": "double",
+        "max_parallel_threads": 1,
+        "max_parallel_experiments": 1,
+        "matrix_product_state_max_bond_dimension": null,
+        "matrix_product_state_truncation_threshold": 0.0
+      }
+    },
+    "kernel": {
+      "kind": "fidelity",
+      "gamma": null,
+      "observables": []
+    }
+  },
+  "svm": {
+    "nu": 0.05,
+    "tol": 0.001,
+    "max_iter": -1,
+    "shrinking": true,
+    "cache_size": 200.0
+  },
+  "splits": [
+    {
+      "split": "split_0",
+      "run_id": "20261114T193649-2da47b8c08f74d6194b215409ad0f67b",
+      "val_ap": 0.8380475052253803,
+      "val_pr_auc": 0.8365922520942785,
+      "validation_samples": 550,
+      "n_support": 22,
+      "converged": true
+    },
+    {
+      "split": "split_1",
+      "run_id": "20261115T141924-022616791c0241e98f3c3e56349634e7",
+      "val_ap": 0.8582388560993667,
+      "val_pr_auc": 0.8576872860182143,
+      "validation_samples": 550,
+      "n_support": 29,
+      "converged": true
+    },
+    {
+      "split": "split_2",
+      "run_id": "20261115T141924-a6b36bb9e1a94335b21ecc27bc8dce5a",
+      "val_ap": 0.73343647857486,
+      "val_pr_auc": 0.7298141625959792,
+      "validation_samples": 550,
+      "n_support": 25,
+      "converged": true
+    }
+  ],
+  "mean_val_ap": 0.809907613299869,
+  "mean_val_pr_auc": 0.8080312335694906
+}

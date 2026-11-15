@@ -1,0 +1,34 @@
+n_features: 30
+n_qubits: 30
+scale:
+  kind: minmax
+  range: [0.0, 3.141592653589793]
+  clip: true
+  bandwidth: 1.0
+map:
+  kind: zz
+  reps: 1
+  entanglement: linear
+  layout: null
+  options:
+    alpha: 2.0
+backend:
+  kind: aer
+  mode: exact
+  method: matrix_product_state
+  shots: null
+  seed: 42
+  batch: 8
+  optimize: 1
+  max_memory_mb: 4096
+  noise: []
+  options:
+    device: CPU
+    precision: double
+    max_parallel_threads: 1
+    max_parallel_experiments: 1
+    matrix_product_state_truncation_threshold: 0.0
+kernel:
+  kind: fidelity
+  gamma: null
+  observables: []

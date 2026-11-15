@@ -1,0 +1,2 @@
+trial,kernel,svm,split,kernel_key,nu,tol,max_iter,shrinking,cache_size,val_ap,val_pr_auc,fit_status,n_support,iterations,warnings,fit_seconds,score_seconds,scores
+0-0,0,0,split_2,7313d1069d9d58f646abfc8452de5890fbd03367bfa0d106a2b0c81e6bb68a06,0.05,0.001,-1,True,200.0,0.73343647857486,0.7298141625959792,0,25,47,[],0.006716799980495125,0.0018471999792382121,scores\0-0-0-val.npz

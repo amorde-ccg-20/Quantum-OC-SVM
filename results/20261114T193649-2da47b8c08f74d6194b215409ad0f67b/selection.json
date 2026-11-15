@@ -1,0 +1,65 @@
+{
+  "kernel": 0,
+  "svm": 0,
+  "mean_val_ap": 0.8380475052253803,
+  "converged": true,
+  "quantum": {
+    "n_features": 30,
+    "n_qubits": 30,
+    "scale": {
+      "kind": "none",
+      "range": [
+        0.0,
+        3.141592653589793
+      ],
+      "clip": false,
+      "bandwidth": 0.25
+    },
+    "map": {
+      "kind": "angle",
+      "reps": 1,
+      "entanglement": "none",
+      "layout": null,
+      "options": {
+        "axes": [
+          "y"
+        ],
+        "gate": "cx",
+        "hadamard": false
+      }
+    },
+    "backend": {
+      "kind": "aer",
+      "mode": "exact",
+      "method": "matrix_product_state",
+      "shots": null,
+      "seed": 42,
+      "batch": 8,
+      "optimize": 1,
+      "max_memory_mb": 4096,
+      "noise": [],
+      "noise_model": null,
+      "options": {
+        "device": "CPU",
+        "precision": "double",
+        "max_parallel_threads": 1,
+        "max_parallel_experiments": 1,
+        "matrix_product_state_max_bond_dimension": null,
+        "matrix_product_state_truncation_threshold": 0.0
+      }
+    },
+    "kernel": {
+      "kind": "fidelity",
+      "gamma": null,
+      "observables": []
+    }
+  },
+  "params": {
+    "nu": 0.05,
+    "tol": 0.001,
+    "max_iter": -1,
+    "shrinking": true,
+    "cache_size": 200.0
+  },
+  "rule": "maximum mean validation AP across splits; first grid candidate wins ties"
+}

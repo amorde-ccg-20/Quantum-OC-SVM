@@ -1,0 +1,117 @@
+{
+  "run_id": "20261114T193649-2da47b8c08f74d6194b215409ad0f67b",
+  "export_scope": "training_and_validation_through_selection",
+  "source_config": "configs/cpu_run.yaml",
+  "config": {
+    "source": "quantum",
+    "quantum": "quantum.yaml",
+    "quantum_grid": {
+      "n_features": [
+        30
+      ],
+      "n_qubits": [
+        30
+      ],
+      "scale.kind": [
+        "none"
+      ],
+      "scale.clip": [
+        false
+      ],
+      "scale.bandwidth": [
+        0.25
+      ],
+      "map.kind": [
+        "angle"
+      ],
+      "map.reps": [
+        1
+      ],
+      "map.entanglement": [
+        "none"
+      ],
+      "map.options": [
+        {
+          "axes": [
+            "y"
+          ],
+          "gate": "cx",
+          "hadamard": false
+        }
+      ],
+      "backend.kind": [
+        "aer"
+      ],
+      "backend.method": [
+        "matrix_product_state"
+      ],
+      "backend.mode": [
+        "exact"
+      ],
+      "backend.shots": [
+        null
+      ],
+      "backend.noise": [
+        []
+      ],
+      "backend.options": [
+        {
+          "device": "CPU",
+          "precision": "double",
+          "max_parallel_threads": 1,
+          "max_parallel_experiments": 1,
+          "matrix_product_state_max_bond_dimension": null,
+          "matrix_product_state_truncation_threshold": 0.0
+        }
+      ],
+      "kernel.kind": [
+        "fidelity"
+      ],
+      "kernel.gamma": [
+        null
+      ],
+      "kernel.observables": [
+        []
+      ]
+    },
+    "svm": {
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0
+    },
+    "svm_grid": {},
+    "catalog": null,
+    "splits": [
+      {
+        "id": "split_0",
+        "data": "../data/split_0/split_0.npz",
+        "matrices": null
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "qiskit": "2.5.1",
+    "qiskit-aer": "0.17.2"
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "088c597da63737baacca81d6e654aa2dbaf95c1cf832f9cbd74c3a16734c3425",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "18a12b5a381dfa36db4c651729e5e6b68ff2774ce8dd91ebed7fd3e82c2446b1",
+    "quantum/maps.py": "1b0958f70ab70513b7d55d97c23547f159425d754247a7dde03ca10f8b4aec02",
+    "classical/__init__.py": "b3d8108e19af6e25b3f82a7df8d48434dab77195206dfca3f5a2849794154e6e",
+    "classical/ocsvm.py": "1612b9bc947472409a6e710d304160fbf9db57f2fc52ff5962d78a345c56cd7d",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "46505c5f01848a0ae9d8077a3368727263224a21abe6da8c0c47f4b91154c467",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/run.py": "76c275222b1790c94b67051579961b0f07d229755756b184eb26c8c26eefe5dd"
+  }
+}
