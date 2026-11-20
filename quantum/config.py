@@ -43,8 +43,8 @@ class MapCfg(Model):
             axes=self.options["axes"]
             if not isinstance(axes,list) or not axes or any(a not in ("x","y","z") for a in axes):
                 raise ValueError("axes must be a nonempty list of x, y or z")
-            if self.options["gate"] not in ("cx","cz") or type(self.options["hadamard"]) is not bool:
-                raise ValueError("angle requires gate cx/cz and boolean hadamard")
+            if self.options["gate"] not in ("cx","cz","rzz") or type(self.options["hadamard"]) is not bool:
+                raise ValueError("angle requires gate cx/cz/rzz and boolean hadamard")
         else:
             alpha=self.options["alpha"]
             if type(alpha) not in (int,float) or not isfinite(alpha) or alpha<=0:

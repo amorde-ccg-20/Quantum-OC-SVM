@@ -60,7 +60,10 @@ class FeatureMap:
                         for axis in cfg.options["axes"]:
                             getattr(qc,f"r{axis}")(vals[q],q)
                 for a,b in self.edges():
-                    getattr(qc,cfg.options["gate"])(a,b)
+                    if cfg.options["gate"]=="rzz":
+                        qc.rzz(vals[a]*vals[b],a,b)
+                    else:
+                        getattr(qc,cfg.options["gate"])(a,b)
         return qc
 
     def bind(self,x):
