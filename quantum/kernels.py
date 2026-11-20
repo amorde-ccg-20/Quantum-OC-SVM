@@ -6,7 +6,7 @@ from .encoding import Encoder
 from .maps import FeatureMap
 
 class Kernel:
-    def __init__(self,cfg):
+    def __init__(self,cfg,progress=None):
         self.cfg=Config.model_validate(cfg.model_dump() if isinstance(cfg,Config) else cfg)
         self.cfg=self.cfg.model_copy(update={"backend":self.cfg.backend.resolve()})
         self.encoder=Encoder(self.cfg.scale,self.cfg.n_features)
@@ -15,6 +15,7 @@ class Kernel:
         self.train=None
         self.ref=None
         self.stats={}
+        self.progress=progress
 
     def fit(self,x):
         self.train=None
@@ -62,19 +63,43 @@ class Kernel:
 
     def fidelity(self,x,y,same):
         ideal=not self.cfg.backend.noisy
+        start=perf_counter()
+        completed=0
+        total=len(x)*(len(x)-1)//2 if same and ideal else len(x)*len(y)
+        last_entry=None
+
+        def report(status):
+            if self.progress is None:
+                return
+            seconds=perf_counter()-start
+            self.progress({"status":status,"completed_entries":completed,"total_entries":total,"percent":100*completed/total if total else 100.0,"seconds":seconds,"entries_per_second":completed/seconds if seconds else 0.0,"last_entry":last_entry,"jobs":self.backend.stats["jobs"],"compile_seconds":self.backend.stats["compile_seconds"],"simulate_seconds":self.backend.stats["simulate_seconds"]})
+
+        report("started")
         matrix=np.empty((len(x),len(y)))
         if same and ideal:
             np.fill_diagonal(matrix,1)
             pairs=((i,j) for i in range(len(x)) for j in range(i+1,len(y)))
         else:
             pairs=((i,j) for i in range(len(x)) for j in range(len(y)))
-        for batch in chunks(pairs,self.cfg.backend.batch):
-            circuits=(self.map.bind(x[i]).compose(self.map.bind(y[j]).inverse()) for i,j in batch)
-            vals=self.backend.prob(circuits)
-            for (i,j),val in zip(batch,vals):
-                matrix[i,j]=val
-                if same and ideal:
-                    matrix[j,i]=val
+        try:
+            for batch in chunks(pairs,self.cfg.backend.batch):
+                circuits=(self.map.bind(x[i]).compose(self.map.bind(y[j]).inverse()) for i,j in batch)
+                vals=self.backend.prob(circuits)
+                for (i,j),val in zip(batch,vals):
+                    matrix[i,j]=val
+                    if same and ideal:
+                        matrix[j,i]=val
+                completed+=len(batch)
+                i,j=batch[-1]
+                last_entry={"row":i,"column":j,"value":float(matrix[i,j])}
+                report("running")
+        except KeyboardInterrupt:
+            report("interrupted")
+            raise
+        except Exception:
+            report("error")
+            raise
+        report("completed")
         return np.clip(matrix,0,1)
 
     def project(self,x):

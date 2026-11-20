@@ -82,6 +82,8 @@ def diagnostics(k):
     return {"shape":list(k.shape),"bytes":k.nbytes,"min":float(k.min()),"max":float(k.max()),"diag_min":float(d.min()),"diag_mean":float(d.mean()),"diag_max":float(d.max()),"symmetry_error":float(np.abs(k-k.T).max()),"sym_min_eigenvalue":float(np.linalg.eigvalsh((k+k.T)/2).min())}
 
 def inputs(split,cfg,root,log):
+    start=perf_counter()
+    log.record("data_read_start",{"split":split.id,"part":"train_val"},f"[{split.id}] Loading train/validation data")
     with np.load(root/split.data,allow_pickle=False) as file:
         features=file["feature_names"]
         if features.ndim!=1 or not len(features) or len(set(features.astype(str)))!=len(features):
@@ -100,15 +102,22 @@ def inputs(split,cfg,root,log):
         val_ids=ids(file,"val",len(val))
         disjoint(train_ids,val_ids)
         y=labels(file["y_val"],len(val))
-    log.record("data_read",{"split":split.id,"part":"train_val"})
+    log.record("data_read",{"split":split.id,"part":"train_val","seconds":perf_counter()-start,"train_shape":list(train.shape),"val_shape":list(val.shape)},f"[{split.id}] Data loaded | train={len(train)} val={len(val)}")
     return {"train":train,"val":val,"train_ids":train_ids,"val_ids":val_ids,"features":features},y
+
+def kernel_progress(log,split,name,part):
+    return log.stage(f"[{split.id}/{part}] Kernel",event="kernel_progress",split=split.id,key=name,part=part)
+
 
 def pair(split,cfg,qcfg,root,cache,log,stamp):
     start=perf_counter()
     data,y=inputs(split,cfg,root,log)
+    lookup_start=perf_counter()
+    log.record("cache_lookup_start",{"split":split.id,"part":"train_val"})
     meta={"source":cfg.source,"split":split.id,"config":None if qcfg is None else qcfg.model_dump(mode="json"),"versions":versions(),"code":{k:v for k,v in stamp.items() if k.startswith("quantum/") or k=="utils/cache.py"}}
     name=key(meta,data)
     hit=cache.get(name)
+    log.record("cache_lookup",{"split":split.id,"part":"train_val","key":name,"cached":hit is not None,"seconds":perf_counter()-lookup_start},f"[{split.id}/train_val] Kernel cache {'hit' if hit is not None else 'miss'}")
     if hit is not None:
         arrays,origin=hit
     else:
@@ -117,11 +126,14 @@ def pair(split,cfg,qcfg,root,cache,log,stamp):
             arrays={"train":data["train"],"val":data["val"]}
         else:
             from quantum import Kernel
-            kernel=Kernel(qcfg)
-            arrays={"train":kernel.fit_transform(data["train"])}
+            with kernel_progress(log,split,name,"train") as progress:
+                kernel=Kernel(qcfg,progress=progress)
+                arrays={"train":kernel.fit_transform(data["train"])}
             origin["train"]=kernel.stats.copy()
             log.record("kernel",{"split":split.id,"key":name,"part":"train",**kernel.stats})
-            arrays["val"]=kernel.transform(data["val"])
+            with kernel_progress(log,split,name,"val") as progress:
+                kernel.progress=progress
+                arrays["val"]=kernel.transform(data["val"])
             origin["val"]=kernel.stats.copy()
             log.record("kernel",{"split":split.id,"key":name,"part":"val",**kernel.stats})
             if kernel.ref is not None:
@@ -134,6 +146,7 @@ def pair(split,cfg,qcfg,root,cache,log,stamp):
 
 def test_matrix(split,cfg,qcfg,root,cache,log,name,arrays,data):
     start=perf_counter()
+    log.record("data_read_start",{"split":split.id,"part":"test"},f"[{split.id}] Loading test data")
     with np.load(root/split.data,allow_pickle=False) as file:
         if qcfg is None:
             if split.matrices.test is None:
@@ -148,19 +161,22 @@ def test_matrix(split,cfg,qcfg,root,cache,log,name,arrays,data):
         test_ids=ids(file,"test",len(x))
         disjoint(data["train_ids"],data["val_ids"],test_ids)
         y=labels(file["y_test"],len(x))
-    log.record("data_read",{"split":split.id,"part":"test"})
+    log.record("data_read",{"split":split.id,"part":"test","seconds":perf_counter()-start,"shape":list(x.shape)},f"[{split.id}] Test data loaded | samples={len(x)}")
     test_key=key({"reference":name,"part":"test"},{"x":x,"ids":test_ids})
+    lookup_start=perf_counter()
     hit=cache.get(test_key)
+    log.record("cache_lookup",{"split":split.id,"part":"test","key":test_key,"cached":hit is not None,"seconds":perf_counter()-lookup_start},f"[{split.id}/test] Kernel cache {'hit' if hit is not None else 'miss'}")
     if hit is None:
         origin={"reference":name,"split":split.id}
         if qcfg is None:
             matrix=x
         else:
             from quantum import Kernel
-            kernel=Kernel(qcfg).fit(data["train"])
-            if "ref" in arrays:
-                kernel.ref=arrays["ref"]
-            matrix=kernel.transform(x)
+            with kernel_progress(log,split,test_key,"test") as progress:
+                kernel=Kernel(qcfg,progress=progress).fit(data["train"])
+                if "ref" in arrays:
+                    kernel.ref=arrays["ref"]
+                matrix=kernel.transform(x)
             origin["test"]=kernel.stats.copy()
             log.record("kernel",{"split":split.id,"key":test_key,"part":"test",**kernel.stats})
         cache.put(test_key,{"test":matrix,"test_ids":test_ids},origin)
@@ -171,7 +187,15 @@ def test_matrix(split,cfg,qcfg,root,cache,log,name,arrays,data):
     return matrix,y,test_ids,test_key
 
 def execute(cfg,root,cache,log,stamp):
-    qcfgs,params,grids=plan(cfg,root)
+    with log.stage("Preparing experiment"):
+        qcfgs,params,grids=plan(cfg,root)
+        devices={q.backend.options.get("device","CPU") for q in qcfgs if q is not None}
+        if "CPU" in devices:
+            from experiments.cpu_preflight import check as check_cpu
+            check_cpu(cfg,root,qcfgs)
+        if "GPU" in devices:
+            from experiments.gpu_preflight import check as check_gpu
+            check_gpu(cfg,root,qcfgs)
     log.write("grids.json",grids)
     groups={}
     rows=[]
@@ -186,16 +210,17 @@ def execute(cfg,root,cache,log,stamp):
                 raise ValueError("feature ordering must match across splits")
             for si,param in enumerate(params):
                 trial=f"{qi}-{si}"
-                svm=SVM(param).fit(arrays["train"])
-                fit=svm.stats.copy()
-                scores=svm.score(arrays["val"])
-                score=svm.stats.copy()
+                with log.stage(f"[{split.id}] SVM trial {trial}",split=split.id,trial=trial):
+                    svm=SVM(param).fit(arrays["train"])
+                    fit=svm.stats.copy()
+                    scores=svm.score(arrays["val"])
+                    score=svm.stats.copy()
                 value=ap(y,scores)
                 path=log.arrays(f"scores/{trial}-{di}-val.npz",ids=data["val_ids"],labels=y,scores=scores)
                 row={"trial":trial,"kernel":qi,"svm":si,"split":split.id,"kernel_key":name,**param.model_dump(),"val_ap":value,"val_pr_auc":pr_auc(y,scores),"fit_status":fit["fit_status"],"n_support":fit["n_support"],"iterations":fit["iterations"],"warnings":fit["warnings"],"fit_seconds":fit["seconds"],"score_seconds":score["seconds"],"scores":str(path.relative_to(log.path))}
                 groups.setdefault((qi,si),[]).append(row)
                 rows.append(row)
-                log.record("validation",row)
+                log.record("validation",row,f"[{split.id}] Validation {trial} | AP={value:.4f} PR-AUC={row['val_pr_auc']:.4f} | fit_status={fit['fit_status']}")
                 log.table("trials.csv",rows)
     candidates=[]
     for (qi,si),group in groups.items():
@@ -209,12 +234,13 @@ def execute(cfg,root,cache,log,stamp):
     param=params[best["svm"]]
     selection={**best,"quantum":None if qcfg is None else qcfg.model_dump(mode="json"),"params":param.model_dump(),"rule":"maximum mean validation AP across splits; first grid candidate wins ties"}
     log.write("selection.json",selection)
-    log.record("selection",selection)
+    log.record("selection",selection,f"Selected kernel={best['kernel']} svm={best['svm']} | mean validation AP={best['mean_val_ap']:.4f}")
     selected_rows={r["split"]:r for r in groups[(best["kernel"],best["svm"])]}
     final=[]
     for di,split in enumerate(cfg.splits):
         name,arrays,origin,data,y=pair(split,cfg,qcfg,root,cache,log,stamp)
-        svm=SVM(param).fit(arrays["train"])
+        with log.stage(f"[{split.id}] Refitting selected SVM",split=split.id):
+            svm=SVM(param).fit(arrays["train"])
         fit=svm.stats.copy()
         if fit["fit_status"]!=0:
             raise RuntimeError("selected SVM failed to converge during refit")
@@ -228,37 +254,40 @@ def execute(cfg,root,cache,log,stamp):
             scores=svm.score(matrix)
             path=log.arrays(f"scores/selected-{di}-test.npz",ids=test_ids,labels=y,scores=scores)
             row.update(test_ap=ap(y,scores),test_pr_auc=pr_auc(y,scores),test_kernel_key=test_key,score_seconds=svm.stats["seconds"],scores=str(path.relative_to(log.path)))
-            log.record("test",row)
+            log.record("test",row,f"[{split.id}] Test | AP={row['test_ap']:.4f} PR-AUC={row['test_pr_auc']:.4f}")
         final.append(row)
     summary={"selection":selection,"splits":final,"cache":str(cache.path.resolve()),"mean_test_ap":float(np.mean([r["test_ap"] for r in final])) if cfg.test else None,"mean_test_pr_auc":float(np.mean([r["test_pr_auc"] for r in final])) if cfg.test else None}
     log.table("results.csv",final)
     return summary
 
-def run(path):
+def run(path,log_interval=120.0):
     path=Path(path).resolve()
     cfg=Config.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
     root=path.parent
-    log=Log.create(root/cfg.output)
+    log=Log.create(root/cfg.output,log_interval)
     stamp=code()
-    log.write("config.json",{"path":str(path),"config":cfg.model_dump(mode="json"),"versions":versions(),"code":stamp})
+    log.write("config.json",{"path":str(path),"config":cfg.model_dump(mode="json"),"versions":versions(),"code":stamp,"log_interval_seconds":log.interval})
     start=perf_counter()
+    log.record("experiment",{"status":"started","config":str(path)},f"Run started | config={path.name} | output={log.path}")
     try:
         summary=execute(cfg,root,Cache(root/cfg.cache),log,stamp)
+    except KeyboardInterrupt:
+        log.record("experiment",{"status":"interrupted","seconds":perf_counter()-start},f"Run interrupted | elapsed={perf_counter()-start:.0f}s | output={log.path}")
+        raise
     except Exception as err:
-        log.record("experiment",{"status":"error","error":f"{type(err).__name__}: {err}","seconds":perf_counter()-start})
+        log.record("experiment",{"status":"error","error":f"{type(err).__name__}: {err}","seconds":perf_counter()-start},f"Run failed | {type(err).__name__}: {err} | output={log.path}")
         raise
     summary["seconds"]=perf_counter()-start
     log.write("summary.json",summary)
-    log.record("experiment",{"status":"ok","seconds":summary["seconds"]})
+    log.record("experiment",{"status":"ok","seconds":summary["seconds"]},f"Run completed | elapsed={summary['seconds']:.0f}s | output={log.path}")
     return log.path
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--config",required=True)
+    parser.add_argument("--log-interval",type=float,default=120.0,metavar="SECONDS",help="progress/heartbeat interval in seconds (default: 120)")
     args=parser.parse_args()
-    path=run(args.config)
-    print(f"Results: {path}")
-    print((path/"summary.json").read_text(encoding="utf-8"))
+    run(args.config,args.log_interval)
 
 if __name__=="__main__":
     main()
