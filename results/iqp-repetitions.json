@@ -1,0 +1,67 @@
+{
+  "sweep": "IQP repetitions",
+  "scope": "validation_only",
+  "status": "complete",
+  "source_runs": [
+    {
+      "run_id": "20261119T075733-55f2579eb0ba43499ea474e5c325ed76",
+      "archive": "iqp-repetition-comparison",
+      "splits": [
+        "split_0",
+        "split_1",
+        "split_2"
+      ]
+    }
+  ],
+  "aggregation": "Unweighted mean across split_0, split_1 and split_2",
+  "selection_rule": "Highest mean validation AP among configurations converged on all splits. First listed configuration wins ties.",
+  "selected_configuration": 1,
+  "configurations": [
+    {
+      "id": 0,
+      "parameters": {
+        "repetitions": 1
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.7886233489228802,
+      "mean_val_pr_auc": 0.786495286486041,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8179913047740539,
+          "val_pr_auc": 0.8161538664552743
+        },
+        "split_1": {
+          "val_ap": 0.8251521657105597,
+          "val_pr_auc": 0.8238349716193444
+        },
+        "split_2": {
+          "val_ap": 0.7227265762840271,
+          "val_pr_auc": 0.7194970213835037
+        }
+      }
+    },
+    {
+      "id": 1,
+      "parameters": {
+        "repetitions": 2
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.7900172513796248,
+      "mean_val_pr_auc": 0.7880052485248269,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8255537594011305,
+          "val_pr_auc": 0.8240503676947109
+        },
+        "split_1": {
+          "val_ap": 0.8210596044300177,
+          "val_pr_auc": 0.8196003331050701
+        },
+        "split_2": {
+          "val_ap": 0.7234383903077262,
+          "val_pr_auc": 0.7203650447746996
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "sweep": "Encoding bandwidth",
+  "scope": "validation_only",
+  "status": "complete",
+  "source_runs": [
+    {
+      "run_id": "20261117T181649-438071348eba449ead210e3eca186934",
+      "archive": "split-0",
+      "splits": [
+        "split_0"
+      ]
+    },
+    {
+      "run_id": "20261118T080451-140e1c81d94f45109952100f6800d640",
+      "archive": "splits-1-and-2",
+      "splits": [
+        "split_1",
+        "split_2"
+      ]
+    }
+  ],
+  "aggregation": "Unweighted mean across split_0, split_1 and split_2",
+  "selection_rule": "Highest mean validation AP among configurations converged on all splits. First listed configuration wins ties.",
+  "selected_configuration": 4,
+  "configurations": [
+    {
+      "id": 0,
+      "parameters": {
+        "bandwidth": 0.025
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.785185559810531,
+      "mean_val_pr_auc": 0.780590513521524,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8380365517165375,
+          "val_pr_auc": 0.8363315650937841
+        },
+        "split_1": {
+          "val_ap": 0.8374452852725045,
+          "val_pr_auc": 0.8363999142760653
+        },
+        "split_2": {
+          "val_ap": 0.6800748424425508,
+          "val_pr_auc": 0.6690400611947225
+        }
+      }
+    },
+    {
+      "id": 1,
+      "parameters": {
+        "bandwidth": 0.05
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.7843597546651636,
+      "mean_val_pr_auc": 0.7791869869407226,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8344003093164346,
+          "val_pr_auc": 0.8326689230795555
+        },
+        "split_1": {
+          "val_ap": 0.8368976744926173,
+          "val_pr_auc": 0.8358477688121371
+        },
+        "split_2": {
+          "val_ap": 0.6817812801864388,
+          "val_pr_auc": 0.6690442689304753
+        }
+      }
+    },
+    {
+      "id": 2,
+      "parameters": {
+        "bandwidth": 0.1
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.8021867688062311,
+      "mean_val_pr_auc": 0.8003345805328589,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8229792823427556,
+          "val_pr_auc": 0.821105216829736
+        },
+        "split_1": {
+          "val_ap": 0.8370166039132966,
+          "val_pr_auc": 0.8359116729346779
+        },
+        "split_2": {
+          "val_ap": 0.746564420162641,
+          "val_pr_auc": 0.7439868518341628
+        }
+      }
+    },
+    {
+      "id": 3,
+      "parameters": {
+        "bandwidth": 0.25
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.796818620872849,
+      "mean_val_pr_auc": 0.7947833113352808,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8224273292263397,
+          "val_pr_auc": 0.8207658529648663
+        },
+        "split_1": {
+          "val_ap": 0.8326921136829326,
+          "val_pr_auc": 0.8315052800013489
+        },
+        "split_2": {
+          "val_ap": 0.7353364197092748,
+          "val_pr_auc": 0.7320788010396271
+        }
+      }
+    },
+    {
+      "id": 4,
+      "parameters": {
+        "bandwidth": 0.5
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.8304054862207634,
+      "mean_val_pr_auc": 0.8292138193949982,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8384913075307554,
+          "val_pr_auc": 0.8372319159092905
+        },
+        "split_1": {
+          "val_ap": 0.8413430769038414,
+          "val_pr_auc": 0.8403860347311539
+        },
+        "split_2": {
+          "val_ap": 0.8113820742276934,
+          "val_pr_auc": 0.81002350754455
+        }
+      }
+    },
+    {
+      "id": 5,
+      "parameters": {
+        "bandwidth": 1.0
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.7289334802626651,
+      "mean_val_pr_auc": 0.725594732253842,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.754225699291373,
+          "val_pr_auc": 0.7508532393943498
+        },
+        "split_1": {
+          "val_ap": 0.7547373673344544,
+          "val_pr_auc": 0.7523378301029906
+        },
+        "split_2": {
+          "val_ap": 0.6778373741621678,
+          "val_pr_auc": 0.6735931272641852
+        }
+      }
+    }
+  ]
+}

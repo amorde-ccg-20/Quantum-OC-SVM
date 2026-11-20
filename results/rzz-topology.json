@@ -1,0 +1,67 @@
+{
+  "sweep": "RZZ topology",
+  "scope": "validation_only",
+  "status": "complete",
+  "source_runs": [
+    {
+      "run_id": "20261116T182549-2fdbcbdbd1c74611bca54697d9c99df3",
+      "archive": "rzz-topology-comparison",
+      "splits": [
+        "split_0",
+        "split_1",
+        "split_2"
+      ]
+    }
+  ],
+  "aggregation": "Unweighted mean across split_0, split_1 and split_2",
+  "selection_rule": "Highest mean validation AP among configurations converged on all splits. First listed configuration wins ties.",
+  "selected_configuration": 1,
+  "configurations": [
+    {
+      "id": 0,
+      "parameters": {
+        "entanglement": "circular"
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.7968147781361589,
+      "mean_val_pr_auc": 0.794779498481626,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8224273292263397,
+          "val_pr_auc": 0.8207658529648663
+        },
+        "split_1": {
+          "val_ap": 0.8326876104617509,
+          "val_pr_auc": 0.8315008132446969
+        },
+        "split_2": {
+          "val_ap": 0.7353293947203857,
+          "val_pr_auc": 0.7320718292353149
+        }
+      }
+    },
+    {
+      "id": 1,
+      "parameters": {
+        "entanglement": "linear"
+      },
+      "converged_on_all_splits": true,
+      "mean_val_ap": 0.796818620872849,
+      "mean_val_pr_auc": 0.7947833113352808,
+      "splits": {
+        "split_0": {
+          "val_ap": 0.8224273292263397,
+          "val_pr_auc": 0.8207658529648663
+        },
+        "split_1": {
+          "val_ap": 0.8326921136829326,
+          "val_pr_auc": 0.8315052800013489
+        },
+        "split_2": {
+          "val_ap": 0.7353364197092748,
+          "val_pr_auc": 0.7320788010396271
+        }
+      }
+    }
+  ]
+}

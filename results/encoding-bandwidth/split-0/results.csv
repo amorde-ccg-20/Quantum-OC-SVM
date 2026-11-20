@@ -1,0 +1,2 @@
+split,kernel_key,model,nu,tol,max_iter,shrinking,cache_size,val_ap,val_pr_auc,refit_seconds,n_support,iterations
+split_0,234b7315731ca0c57a3afcfba21ed0c7a9a9ab8f44e931392d6cee304a35fede,model-0.joblib,0.05,0.001,-1,True,200.0,0.8384913075307554,0.8372319159092905,0.0020791999995708466,88,140

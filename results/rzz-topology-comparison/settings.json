@@ -1,0 +1,136 @@
+{
+  "run_id": "20261116T182549-2fdbcbdbd1c74611bca54697d9c99df3",
+  "export_scope": "training_and_validation",
+  "source_config": "configs/zz-sweep-remaining-splits.yaml",
+  "config": {
+    "source": "quantum",
+    "quantum": "quantum.yaml",
+    "quantum_grid": {
+      "n_features": [
+        30
+      ],
+      "n_qubits": [
+        30
+      ],
+      "scale.kind": [
+        "none"
+      ],
+      "scale.clip": [
+        false
+      ],
+      "scale.bandwidth": [
+        0.25
+      ],
+      "map.kind": [
+        "angle"
+      ],
+      "map.reps": [
+        1
+      ],
+      "map.entanglement": [
+        "circular",
+        "linear"
+      ],
+      "map.options": [
+        {
+          "axes": [
+            "y"
+          ],
+          "gate": "rzz",
+          "hadamard": false
+        }
+      ],
+      "backend.kind": [
+        "aer"
+      ],
+      "backend.method": [
+        "matrix_product_state"
+      ],
+      "backend.batch": [
+        1
+      ],
+      "backend.mode": [
+        "exact"
+      ],
+      "backend.shots": [
+        null
+      ],
+      "backend.noise": [
+        []
+      ],
+      "backend.options": [
+        {
+          "device": "CPU",
+          "precision": "double",
+          "max_parallel_threads": 1,
+          "max_parallel_experiments": 1,
+          "matrix_product_state_truncation_threshold": 0.0,
+          "matrix_product_state_max_bond_dimension": null
+        }
+      ],
+      "kernel.kind": [
+        "fidelity"
+      ],
+      "kernel.gamma": [
+        null
+      ],
+      "kernel.observables": [
+        []
+      ]
+    },
+    "svm": {
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0
+    },
+    "svm_grid": {},
+    "catalog": null,
+    "splits": [
+      {
+        "id": "split_0",
+        "data": "../data/split_0/split_0.npz",
+        "matrices": null
+      },
+      {
+        "id": "split_1",
+        "data": "../data/split_1/split_1.npz",
+        "matrices": null
+      },
+      {
+        "id": "split_2",
+        "data": "../data/split_2/split_2.npz",
+        "matrices": null
+      }
+    ],
+    "cache": "../cache/q0-entanglement-cpu",
+    "output": "../runs",
+    "test": false
+  },
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "qiskit": "2.5.1",
+    "qiskit-aer": "0.17.2"
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "6faffb39eba1a8e4a824c57488767a560c78f1d49d0de449c5e2b7717a26c64b",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "3a8c87ed959e71cf98463ea3d59efdb3057e8e6f1a9703a98716327e2cc0f8b1",
+    "quantum/maps.py": "c31f17fe52c8d7896737230600a28f9a157dea27d26a3b311982a7f009926940",
+    "classical/__init__.py": "0e8f52315635d25fe31a6b02012122251089ab553170daa008d37e8f56ebe9d1",
+    "classical/ocsvm.py": "db3008615196d2295b11d97d5eb4dac6b33423ef87aa4bf45eea893b7b89078c",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "0631c1e377d0454b67e2cad3b5096f0499240caba62e5333a6c03b6fbe96db7f",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/gpu_preflight.py": "f00ca9d743a2be0f0d7e5fda9bc772ff48b6b99e5a1459e5bf55b16515a84a2a",
+    "experiments/run.py": "7a3344c54b4cc23663a6c8425cdc190d9bb0dd5fd348904360c1c8fa06ac0683"
+  },
+  "log_interval_seconds": 120.0
+}
