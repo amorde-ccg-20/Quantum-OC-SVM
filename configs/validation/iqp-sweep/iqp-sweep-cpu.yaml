@@ -1,20 +1,21 @@
 source: quantum
-quantum: ../quantum.yaml
+quantum: ../../quantum.yaml
 quantum_grid:
   n_features: [30]
   n_qubits: [30]
   scale.kind: [none]
   scale.clip: [false]
-  scale.bandwidth: [0.25]
+  scale.bandwidth: [0.5]
   map.kind: [angle]
-  map.reps: [1]
-  map.entanglement: [none]
+  map.reps: [1, 2]
+  map.entanglement: [linear]
   map.options:
-    - axes: [y]
-      gate: cx
-      hadamard: false
+    - axes: [z]
+      gate: rzz
+      hadamard: true
   backend.kind: [aer]
   backend.method: [matrix_product_state]
+  backend.batch: [1]
   backend.mode: [exact]
   backend.shots: [null]
   backend.noise: [[]]
@@ -23,8 +24,8 @@ quantum_grid:
       precision: double
       max_parallel_threads: 1
       max_parallel_experiments: 1
-      matrix_product_state_max_bond_dimension: null
       matrix_product_state_truncation_threshold: 0.0
+      matrix_product_state_max_bond_dimension: null
   kernel.kind: [fidelity]
   kernel.gamma: [null]
   kernel.observables: [[]]
@@ -36,9 +37,15 @@ svm:
   cache_size: 200.0
 svm_grid: {}
 splits:
-  - id: split_2
-    data: ../../data/split_2/split_2.npz
+  - id: split_0
+    data: ../../../data/split_0/split_0.npz
     matrices: null
-cache: ../../cache
-output: ../../runs
+  - id: split_1
+    data: ../../../data/split_1/split_1.npz
+    matrices: null
+  - id: split_2
+    data: ../../../data/split_2/split_2.npz
+    matrices: null
+cache: ../../../cache/q0-entanglement-cpu
+output: ../../../runs
 test: false
