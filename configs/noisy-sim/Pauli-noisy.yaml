@@ -1,0 +1,25 @@
+# Frozen local Z+XX winner: 30 features/qubits, bandwidth 0.5, alpha 2,
+# one repetition, linear entanglement, OC-SVM nu 0.05. Loaded from archive.
+# Test-only robustness evaluation. No retraining, retuning or split changes.
+source_run: ../../results/20261120T130539-5b6c22d6c18c460599f9907a203a3b16
+evaluation: frozen_models_test_only
+backend:
+  engine: direct_density_tensor_network
+  device: GPU
+  precision: double
+  mode: exact
+  shots: null
+  basis_gates: [u, cx]
+  optimization_level: 0
+  memory_limit: 2GiB
+noise:
+  kind: depolarizing
+  # Qiskit channel strengths, not calibrated device gate-error rates.
+  # Applied after EVERY matching gate, in both halves of the overlap circuit.
+  single_qubit: 0.001
+  two_qubit: 0.01
+  readout: false
+checkpoint_every: 32
+log_interval: 120
+cache: ../../cache/pauli-best-depolarizing-gpu
+output: ../../runs/pauli-best-depolarizing-gpu
