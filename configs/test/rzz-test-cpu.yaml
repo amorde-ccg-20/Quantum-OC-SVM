@@ -1,0 +1,50 @@
+# Frozen custom Ry + RZZ winner. Run with python -m experiments.run_test.
+quantum:
+  n_features: 30
+  n_qubits: 30
+  scale:
+    kind: none
+    range: [0.0, 3.141592653589793]
+    clip: false
+    bandwidth: 0.5
+  map:
+    kind: angle
+    reps: 1
+    entanglement: linear
+    layout: null
+    options: {axes: [y], gate: rzz, hadamard: false}
+  backend:
+    kind: aer
+    mode: exact
+    method: matrix_product_state
+    shots: null
+    seed: 42
+    batch: 1
+    optimize: 1
+    max_memory_mb: 4096
+    noise: []
+    options:
+      device: CPU
+      precision: double
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+      matrix_product_state_truncation_threshold: 0.0
+      matrix_product_state_max_bond_dimension: null
+  kernel: {kind: fidelity, gamma: null, observables: []}
+svm: {nu: 0.05, tol: 0.001, max_iter: -1, shrinking: true, cache_size: 200.0}
+# Each reference binds the original fitted model to its quantum settings and ordered training data.
+splits:
+  - id: split_0
+    data: ../../data/split_0/split_0.npz
+    model: ../../models/rzz-test/split_0.joblib
+    reference: ef98c8a3191e8a85aa9418b7cd180ed2ae4e1eba32975c3ed4be16445ca5ee56
+  - id: split_1
+    data: ../../data/split_1/split_1.npz
+    model: ../../models/rzz-test/split_1.joblib
+    reference: 08766fcf4a9e1afd55deca4ad8df5b87a575a89f5b2e6e2429981c0a42295c92
+  - id: split_2
+    data: ../../data/split_2/split_2.npz
+    model: ../../models/rzz-test/split_2.joblib
+    reference: 57e77409531d3d80653011d3b92d5f77599731ae974e2e75345cf3ada32192d4
+cache: ../../cache/rzz-test
+output: ../../runs/rzz-test

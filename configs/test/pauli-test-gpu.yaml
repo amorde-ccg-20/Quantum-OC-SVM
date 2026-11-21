@@ -1,0 +1,63 @@
+# Frozen validation-selected Pauli Z + XX model; requires GPU tensor_network backend.
+quantum:
+  n_features: 30
+  n_qubits: 30
+  scale:
+    kind: none
+    range:
+    - 0.0
+    - 3.141592653589793
+    clip: false
+    bandwidth: 0.5
+  map:
+    kind: pauli
+    reps: 1
+    entanglement: linear
+    layout: null
+    options:
+      alpha: 2.0
+      paulis:
+      - Z
+      - XX
+  backend:
+    kind: aer
+    mode: exact
+    method: tensor_network
+    shots: null
+    seed: 42
+    batch: 1
+    optimize: 1
+    max_memory_mb: 4096
+    noise: []
+    noise_model: null
+    options:
+      device: GPU
+      precision: double
+      n_qubits: 30
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+  kernel:
+    kind: fidelity
+    gamma: null
+    observables: []
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+splits:
+- id: split_0
+  data: ../../data/split_0/split_0.npz
+  model: ../../models/pauli-test/model-0.joblib
+  reference: 0f02b7db5fa5e7eca055e7999a7a058fe11139e1f88184f306dab24baab28ab6
+- id: split_1
+  data: ../../data/split_1/split_1.npz
+  model: ../../models/pauli-test/model-1.joblib
+  reference: 6ec36a64979a2ff0d75b4da0db057bcf173b0e85a43731600b4c5bf1663c51c3
+- id: split_2
+  data: ../../data/split_2/split_2.npz
+  model: ../../models/pauli-test/model-2.joblib
+  reference: 5240cb391d49b1d9b5a82be1949f6a1f8f73847977c6de3156444855392de7ff
+cache: ../../cache/pauli-test
+output: ../../runs/pauli-test

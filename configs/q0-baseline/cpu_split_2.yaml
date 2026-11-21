@@ -1,5 +1,5 @@
 source: quantum
-quantum: quantum.yaml
+quantum: ../quantum.yaml
 quantum_grid:
   n_features: [30]
   n_qubits: [30]
@@ -37,8 +37,8 @@ svm:
 svm_grid: {}
 splits:
   - id: split_2
-    data: ../data/split_2/split_2.npz
+    data: ../../data/split_2/split_2.npz
     matrices: null
-cache: ../cache
-output: ../runs
+cache: ../../cache
+output: ../../runs
 test: false

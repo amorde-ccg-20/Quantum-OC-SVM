@@ -1,0 +1,64 @@
+# Frozen validation-selected IQP model, all three test splits.
+quantum:
+  n_features: 30
+  n_qubits: 30
+  scale:
+    kind: none
+    range:
+    - 0.0
+    - 3.141592653589793
+    clip: false
+    bandwidth: 0.5
+  map:
+    kind: angle
+    reps: 2
+    entanglement: linear
+    layout: null
+    options:
+      axes:
+      - z
+      gate: rzz
+      hadamard: true
+  backend:
+    kind: aer
+    mode: exact
+    method: matrix_product_state
+    shots: null
+    seed: 42
+    batch: 1
+    optimize: 1
+    max_memory_mb: 4096
+    noise: []
+    noise_model: null
+    options:
+      device: CPU
+      precision: double
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+      matrix_product_state_truncation_threshold: 0.0
+      matrix_product_state_max_bond_dimension: null
+  kernel:
+    kind: fidelity
+    gamma: null
+    observables: []
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+splits:
+- id: split_0
+  data: ../../data/split_0/split_0.npz
+  model: ../../models/iqp-test/model-0.joblib
+  reference: 8fb70d6427718cd1adbced42ef9c62ea33540cdcf6576714dc669073a0c62d2f
+- id: split_1
+  data: ../../data/split_1/split_1.npz
+  model: ../../models/iqp-test/model-1.joblib
+  reference: ffc44211155923da8ca7975983241ad8eeac7035f392db1bef7aab9ebbce2e59
+- id: split_2
+  data: ../../data/split_2/split_2.npz
+  model: ../../models/iqp-test/model-2.joblib
+  reference: c798ab04e5e622d239f2b8fc256f14becd6b86fcdbb3194c28064769a182430f
+cache: ../../cache/iqp-test
+output: ../../runs/iqp-test
