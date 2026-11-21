@@ -1,0 +1,49 @@
+{
+  "model": "random",
+  "label": "Random scorer",
+  "family": "floor",
+  "description": "Uniform random scores. Expected AP = prevalence (0.091), the floor every model must clear.",
+  "grid_axes": {
+    "dummy": [
+      0
+    ]
+  },
+  "n_configs": 1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "dummy": 0
+      },
+      "val_ap": 0.09665026105338026,
+      "tune_seconds": 0.0013829580275341868,
+      "fit_seconds": 0.0,
+      "score_seconds": 0.0
+    },
+    "1": {
+      "params": {
+        "dummy": 0
+      },
+      "val_ap": 0.09748952090258146,
+      "tune_seconds": 0.0013270829804241657,
+      "fit_seconds": 0.0,
+      "score_seconds": 0.0
+    },
+    "2": {
+      "params": {
+        "dummy": 0
+      },
+      "val_ap": 0.10217449698691405,
+      "tune_seconds": 0.0013280839193612337,
+      "fit_seconds": 0.0,
+      "score_seconds": 0.0
+    }
+  }
+}

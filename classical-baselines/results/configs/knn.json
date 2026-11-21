@@ -1,0 +1,61 @@
+{
+  "model": "knn",
+  "label": "kNN distance",
+  "family": "distance-based (extra)",
+  "description": "Distance to the k nearest normal training transactions (mean of k, or k-th). A kernel-free analogue of 'similarity to normal data'.",
+  "grid_axes": {
+    "k": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12,
+      20,
+      35,
+      50,
+      100
+    ],
+    "agg": [
+      "mean",
+      "kth"
+    ]
+  },
+  "n_configs": 20,
+  "seeds": [
+    0
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "agg": "mean",
+        "k": 1
+      },
+      "val_ap": 0.8379094629416235,
+      "tune_seconds": 0.02961216599214822,
+      "fit_seconds": 7.804110646247864e-05,
+      "score_seconds": 0.0004752089735120535
+    },
+    "1": {
+      "params": {
+        "agg": "mean",
+        "k": 2
+      },
+      "val_ap": 0.8476306215062606,
+      "tune_seconds": 0.017995834001339972,
+      "fit_seconds": 7.195794023573399e-05,
+      "score_seconds": 0.0005170830991119146
+    },
+    "2": {
+      "params": {
+        "agg": "mean",
+        "k": 2
+      },
+      "val_ap": 0.6909680059371897,
+      "tune_seconds": 0.017338084056973457,
+      "fit_seconds": 7.76670640334487e-05,
+      "score_seconds": 0.0005968749755993485
+    }
+  }
+}

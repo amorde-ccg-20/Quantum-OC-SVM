@@ -1,0 +1,5 @@
+quantum model,"beats synopsis baselines (RBF, Isolation Forest)",beats all six baselines
+"Quantum Q0 (RY, no entanglement)",False,False
+Quantum RY-RZZ (linear),False,False
+Quantum IQP-inspired,False,False
+"Quantum Pauli [Z, XX]",False,False

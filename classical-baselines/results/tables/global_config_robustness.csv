@@ -1,0 +1,9 @@
+model,label,global config,mean val AP (3 splits),test AP per split,test AP mean,test AP sd
+iforest,Isolation Forest,"{""max_features"": 0.5, ""max_samples"": 64, ""n_estimators"": 1000}",0.7991808586264103,"0.746, 0.686, 0.761",0.7311165762273495,0.03938904192441275
+autoencoder,Autoencoder,"{""bottleneck"": 4, ""epochs"": 10000, ""hidden"": 0, ""weight_decay"": 0.0}",0.832105913606935,"0.829, 0.822, 0.848",0.8332850822842323,0.013466106473604881
+pca_recon,PCA reconstruction,"{""n_components"": 29}",0.8512462670535372,"0.847, 0.794, 0.907",0.8494361359355492,0.05674949088290643
+mahalanobis,Mahalanobis (shrinkage),"{""shrinkage"": 0.0}",0.8703019423624435,"0.860, 0.813, 0.898",0.8568702497637327,0.04279059990633077
+knn,kNN distance,"{""agg"": ""mean"", ""k"": 1}",0.7911831186260166,"0.761, 0.761, 0.815",0.7789668072010691,0.031066348806583138
+lof,Local Outlier Factor,"{""metric"": ""manhattan"", ""n_neighbors"": 5}",0.8261661993966225,"0.807, 0.774, 0.852",0.8109489360206972,0.0392346760328363
+rbf_ocsvm_ref,RBF OC-SVM (re-run),"{""gamma"": 0.1, ""nu"": 0.1}",0.8022047679146627,"0.795, 0.765, 0.803",0.7876912759177532,0.020131637373860135
+random,Random scorer,"{""dummy"": 0}",0.09877142631429192,"0.097, 0.107, 0.097",0.10039097882387656,0.005538566747117263
