@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Average precision (fraud positive) on held-out test data, mean $\pm$ SD over three splits.}
+\label{tab:results}
+\begin{tabular}{lccc}
+\toprule
+Model & Val AP & Test AP & Test ROC-AUC \\
+\midrule
+Mahalanobis (shrinkage) & $0.871\pm0.030$ & $0.856\pm0.044$ & $0.947\pm0.013$ \\
+PCA reconstruction & $0.855\pm0.034$ & $0.839\pm0.073$ & $0.946\pm0.010$ \\
+Autoencoder & $0.835\pm0.085$ & $0.834\pm0.024$ & $0.945\pm0.005$ \\
+Local Outlier Factor & $0.830\pm0.073$ & $0.819\pm0.033$ & $0.935\pm0.027$ \\
+RBF OC-SVM (re-run) & $0.812\pm0.076$ & $0.775\pm0.023$ & $0.933\pm0.011$ \\
+kNN distance & $0.792\pm0.088$ & $0.775\pm0.031$ & $0.936\pm0.011$ \\
+Isolation Forest & $0.807\pm0.047$ & $0.752\pm0.012$ & $0.934\pm0.012$ \\
+Random scorer & $0.099\pm0.003$ & $0.100\pm0.006$ & $0.496\pm0.011$ \\
+\bottomrule
+\end{tabular}
+\end{table}

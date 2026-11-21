@@ -1,0 +1,61 @@
+{
+  "model": "lof",
+  "label": "Local Outlier Factor",
+  "family": "local density (extra)",
+  "description": "Local Outlier Factor in novelty mode (fit on normal data, score new points).",
+  "grid_axes": {
+    "n_neighbors": [
+      2,
+      3,
+      5,
+      10,
+      20,
+      35,
+      50,
+      75,
+      100,
+      150
+    ],
+    "metric": [
+      "euclidean",
+      "manhattan"
+    ]
+  },
+  "n_configs": 20,
+  "seeds": [
+    0
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "metric": "manhattan",
+        "n_neighbors": 2
+      },
+      "val_ap": 0.8741715671656707,
+      "tune_seconds": 0.044949958100914955,
+      "fit_seconds": 0.0005272920243442059,
+      "score_seconds": 0.0013503750087693334
+    },
+    "1": {
+      "params": {
+        "metric": "manhattan",
+        "n_neighbors": 3
+      },
+      "val_ap": 0.870183481277991,
+      "tune_seconds": 0.04463887494057417,
+      "fit_seconds": 0.0006433329544961452,
+      "score_seconds": 0.0014483340783044696
+    },
+    "2": {
+      "params": {
+        "metric": "manhattan",
+        "n_neighbors": 5
+      },
+      "val_ap": 0.7452667445921457,
+      "tune_seconds": 0.044128084089607,
+      "fit_seconds": 0.00062112498562783,
+      "score_seconds": 0.0016301670111715794
+    }
+  }
+}

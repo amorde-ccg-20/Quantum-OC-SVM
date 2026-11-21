@@ -1,0 +1,65 @@
+{
+  "model": "rbf_ocsvm_ref",
+  "label": "RBF OC-SVM (re-run)",
+  "family": "kernel OC-SVM (reference)",
+  "description": "Re-run of the RBF one-class SVM baseline (rbf-baseline/, standard preprocessing, per-split selection) under this exact protocol, with a coarser 55-config grid, so it is scored by the same code as every other model. Fraud score = -decision_function.",
+  "grid_axes": {
+    "gamma": [
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "nu": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ]
+  },
+  "n_configs": 55,
+  "seeds": [
+    0
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "gamma": 1e-05,
+        "nu": 0.01
+      },
+      "val_ap": 0.8633522411446349,
+      "tune_seconds": 0.09266462491359562,
+      "fit_seconds": 0.00016541697550565004,
+      "score_seconds": 0.00022145803086459637
+    },
+    "1": {
+      "params": {
+        "gamma": 0.1,
+        "nu": 0.01
+      },
+      "val_ap": 0.8482006091888528,
+      "tune_seconds": 0.08988820808008313,
+      "fit_seconds": 0.000407207990065217,
+      "score_seconds": 0.0031342500587925315
+    },
+    "2": {
+      "params": {
+        "gamma": 0.1,
+        "nu": 0.5
+      },
+      "val_ap": 0.7239404979080493,
+      "tune_seconds": 0.08983599999919534,
+      "fit_seconds": 0.000514333019964397,
+      "score_seconds": 0.003426374983973801
+    }
+  }
+}
