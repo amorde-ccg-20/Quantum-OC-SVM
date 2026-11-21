@@ -1,0 +1,64 @@
+# Frozen Q0 Ry baseline: all three held-out test splits.
+quantum:
+  n_features: 30
+  n_qubits: 30
+  scale:
+    kind: none
+    range:
+    - 0.0
+    - 3.141592653589793
+    clip: false
+    bandwidth: 0.25
+  map:
+    kind: angle
+    reps: 1
+    entanglement: none
+    layout: null
+    options:
+      axes:
+      - y
+      gate: cx
+      hadamard: false
+  backend:
+    kind: aer
+    mode: exact
+    method: matrix_product_state
+    shots: null
+    seed: 42
+    batch: 8
+    optimize: 1
+    max_memory_mb: 4096
+    noise: []
+    noise_model: null
+    options:
+      device: CPU
+      precision: double
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+      matrix_product_state_max_bond_dimension: null
+      matrix_product_state_truncation_threshold: 0.0
+  kernel:
+    kind: fidelity
+    gamma: null
+    observables: []
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+splits:
+- id: split_0
+  data: ../../data/split_0/split_0.npz
+  model: ../../models/q0-baseline-test/split_0.joblib
+  reference: 84de40bde36300a0b5e96fda7989656fdcd30f3cde97f01c4e31ae22a977799e
+- id: split_1
+  data: ../../data/split_1/split_1.npz
+  model: ../../models/q0-baseline-test/split_1.joblib
+  reference: 9f5bfc9d34e21c0799008882f1dfcf3625bac20b79ff9e6244c851532d0b50f5
+- id: split_2
+  data: ../../data/split_2/split_2.npz
+  model: ../../models/q0-baseline-test/split_2.joblib
+  reference: f56828611f5c5ea877f6286c4571fc7b0415aae0015991edb65f5a7f416d92bd
+cache: ../../cache/q0-test
+output: ../../runs/q0-test
