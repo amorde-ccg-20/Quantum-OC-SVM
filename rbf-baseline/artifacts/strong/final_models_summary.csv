@@ -1,0 +1,4 @@
+model,val_ap_mean,val_ap_sd,test_ap_mean,test_ap_sd,test_roc_auc_mean
+rbf-paper,0.8118,0.0765,0.7755,0.0235,0.9333
+rbf-shared,0.8022,0.0682,0.7866,0.0193,0.9422
+rbf-tuned,0.8382,0.0658,0.8215,0.0386,0.9426
