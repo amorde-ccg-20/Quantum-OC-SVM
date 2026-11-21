@@ -1,0 +1,185 @@
+{
+  "status": "complete",
+  "expected_evaluations": 9,
+  "verified_evaluations": 9,
+  "test_evaluated": false,
+  "datasets": {
+    "split_0": {
+      "path": "data/split_0/split_0.npz",
+      "sha256": "32ec1eb82c39b3a9dc810ec1aa383863850acf24c4368f74720ccfdf5b777c6b",
+      "train": 200,
+      "validation": 550,
+      "features": 30,
+      "validation_fraud": 50
+    },
+    "split_1": {
+      "path": "data/split_1/split_1.npz",
+      "sha256": "c3c50628f164c4ff0bb3a518ae52c0cdaa556b4cf04d5913c7a5fbe2f637d952",
+      "train": 200,
+      "validation": 550,
+      "features": 30,
+      "validation_fraud": 50
+    },
+    "split_2": {
+      "path": "data/split_2/split_2.npz",
+      "sha256": "0fc0d1a73e1f4a52c54395c517172da48244d34ff526611a600387e60a1573b2",
+      "train": 200,
+      "validation": 550,
+      "features": 30,
+      "validation_fraud": 50
+    }
+  },
+  "evaluations": [
+    {
+      "kernel": 0,
+      "split": "split_0",
+      "kernel_key": "c2005d4498a97ee2d24dedc9c5a91a6f6b7de0f6025859f1351d83ddf53dd0ae",
+      "paulis": [
+        "Z",
+        "XX"
+      ],
+      "execution": "reused CPU kernel",
+      "val_ap": 0.7742097796533453,
+      "val_pr_auc": 0.7718784523980745
+    },
+    {
+      "kernel": 0,
+      "split": "split_1",
+      "kernel_key": "c50202b844fe127b2b62c3c0d3daccf87ad5031986b94fe17891f8cfd10dadfa",
+      "paulis": [
+        "Z",
+        "XX"
+      ],
+      "execution": "reused CPU kernel",
+      "val_ap": 0.7304352614755474,
+      "val_pr_auc": 0.7277922790752499
+    },
+    {
+      "kernel": 0,
+      "split": "split_2",
+      "kernel_key": "d7beee7c64dbcc1100a059350fe3590b8eff87a2d30ab392ba4ca284eef8bf16",
+      "paulis": [
+        "Z",
+        "XX"
+      ],
+      "execution": "reused CPU kernel",
+      "val_ap": 0.6513416313169342,
+      "val_pr_auc": 0.6436282691956661
+    },
+    {
+      "kernel": 1,
+      "split": "split_0",
+      "kernel_key": "3d5cb4c7c8bd2ce9a97b1f026c2058d9dc58240ad46057ca6fcf4abe73e0253b",
+      "paulis": [
+        "Z",
+        "YY"
+      ],
+      "execution": "reused CPU kernel",
+      "val_ap": 0.2426340051721786,
+      "val_pr_auc": 0.2323909724813413
+    },
+    {
+      "kernel": 1,
+      "split": "split_1",
+      "kernel_key": "00f8dcd21094e2bbb386e4715b9086b4a7f77cbb76ec9884bd30326cdce3539a",
+      "paulis": [
+        "Z",
+        "YY"
+      ],
+      "execution": "GPU direct tensor contraction",
+      "val_ap": 0.2893893819631104,
+      "val_pr_auc": 0.2776072296803574
+    },
+    {
+      "kernel": 1,
+      "split": "split_2",
+      "kernel_key": "c8339a98dfdc87c76893ab6969dd7616d302b7bfcacbb81ba44ec7f83b70a07d",
+      "paulis": [
+        "Z",
+        "YY"
+      ],
+      "execution": "GPU direct tensor contraction",
+      "val_ap": 0.22192904152083848,
+      "val_pr_auc": 0.2124605518437951
+    },
+    {
+      "kernel": 2,
+      "split": "split_0",
+      "kernel_key": "60afb6d92dc02b21584aae3027511cd0a703463f8ec2fbacb19bc64ad7ca0015",
+      "paulis": [
+        "Z",
+        "XX",
+        "YY",
+        "ZZ"
+      ],
+      "execution": "GPU direct tensor contraction",
+      "val_ap": 0.34786131773088147,
+      "val_pr_auc": 0.3393247057982948
+    },
+    {
+      "kernel": 2,
+      "split": "split_1",
+      "kernel_key": "1d4474362096ff76148bc4fde357996c25b1deef1c69dcb7b289bfba77d03b46",
+      "paulis": [
+        "Z",
+        "XX",
+        "YY",
+        "ZZ"
+      ],
+      "execution": "GPU direct tensor contraction",
+      "val_ap": 0.3129742276471511,
+      "val_pr_auc": 0.3059871974670928
+    },
+    {
+      "kernel": 2,
+      "split": "split_2",
+      "kernel_key": "f9232e14fbbc9b4f1c318ac09e3b838165c57a1a6dbbfe4dc40b56c024f9e0ee",
+      "paulis": [
+        "Z",
+        "XX",
+        "YY",
+        "ZZ"
+      ],
+      "execution": "GPU direct tensor contraction",
+      "val_ap": 0.31689793773317565,
+      "val_pr_auc": 0.30329364450024
+    }
+  ],
+  "candidates": [
+    {
+      "kernel": 0,
+      "svm": 0,
+      "mean_val_ap": 0.718662224148609,
+      "mean_val_pr_auc": 0.7144330002229968,
+      "converged": true
+    },
+    {
+      "kernel": 1,
+      "svm": 0,
+      "mean_val_ap": 0.2513174762187092,
+      "mean_val_pr_auc": 0.24081958466849793,
+      "converged": true
+    },
+    {
+      "kernel": 2,
+      "svm": 0,
+      "mean_val_ap": 0.3259111610370694,
+      "mean_val_pr_auc": 0.31620184925520917,
+      "converged": true
+    }
+  ],
+  "selected_kernel": 0,
+  "cpu_reused_evaluations": 4,
+  "gpu_computed_evaluations": 5,
+  "checks": [
+    "terminal success event and all nine candidate/split combinations",
+    "source SHA256 matches run-time snapshot",
+    "all cache content hashes and input-derived keys",
+    "kernel shapes, finite values, range, symmetry and unit diagonal",
+    "validation IDs, labels, AP and PR-AUC recomputed from saved scores",
+    "all nine CPU SVM refits reproduce saved scores",
+    "all three selected serialized models reproduce saved scores",
+    "selected training row IDs and feature order",
+    "candidate means and winning selection"
+  ]
+}

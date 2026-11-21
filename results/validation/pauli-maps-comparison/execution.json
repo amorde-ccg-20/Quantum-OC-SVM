@@ -1,0 +1,17 @@
+{
+  "engine": "cuTensorNet direct amplitude",
+  "device": "GPU",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "precision": "double",
+  "memory_limit": "2GiB",
+  "checkpoint_every": 32,
+  "cpu_reuse": true,
+  "versions": {
+    "cuquantum-python-cu12": "24.8.0",
+    "cupy-cuda12x": "13.6.0",
+    "cutensornet-cu12": "2.5.0",
+    "cutensor-cu12": "2.8.1",
+    "numpy": "2.2.6",
+    "qiskit": "2.6.2"
+  }
+}
