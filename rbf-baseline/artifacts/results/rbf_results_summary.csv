@@ -1,0 +1,2 @@
+n_features,val_pr_auc_mean,val_pr_auc_std,test_pr_auc_mean,test_pr_auc_std,test_roc_auc_mean,fit_s_mean,grid_search_s_mean
+30,0.8118,0.0765,0.7755,0.0235,0.9333,0.0021,1.0288
