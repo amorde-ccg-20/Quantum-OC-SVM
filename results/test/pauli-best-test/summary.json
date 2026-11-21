@@ -1,0 +1,33 @@
+{
+    "splits":  [
+                   {
+                       "split":  "split_0",
+                       "n_test":  550,
+                       "n_fraud":  50,
+                       "test_ap":  0.70839458642146125,
+                       "test_pr_auc":  0.70175604480038223,
+                       "test_kernel_key":  "f3b3e09396ca9c81d09f5c829a6a9f07acbfe2b541f434fda53482e97a173393",
+                       "scores":  "scores\\0-test.npz"
+                   },
+                   {
+                       "split":  "split_1",
+                       "n_test":  550,
+                       "n_fraud":  50,
+                       "test_ap":  0.62777374368450234,
+                       "test_pr_auc":  0.61583802975532054,
+                       "test_kernel_key":  "90ab01b0d29592631bbc958cf292b1c405e9e6571274f6e3f39e20cf21027827",
+                       "scores":  "scores\\1-test.npz"
+                   },
+                   {
+                       "split":  "split_2",
+                       "n_test":  550,
+                       "n_fraud":  50,
+                       "test_ap":  0.68278985997650776,
+                       "test_pr_auc":  0.6792099268409354,
+                       "test_kernel_key":  "d56c443a96c1f4bacc917362b08949174799329770fbe08173240d029acea434",
+                       "scores":  "scores\\2-test.npz"
+                   }
+               ],
+    "mean_test_ap":  0.67298606336082389,
+    "mean_test_pr_auc":  0.66560133379887931
+}
