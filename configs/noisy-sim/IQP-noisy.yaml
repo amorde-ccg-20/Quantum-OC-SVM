@@ -1,0 +1,24 @@
+# Frozen selected IQP model; exact GPU depolarizing test evaluation.
+source_config: ../test/iqp-test-cpu.yaml
+source_config_sha256: 8a21968409f25dcc96dceb84af2382c2e4a5c9b78816aede10b0c66eb0634498
+evaluation: frozen_models_test_only
+backend:
+  engine: direct_density_tensor_network
+  device: GPU
+  precision: double
+  mode: exact
+  shots: null
+  basis_gates:
+  - u
+  - cx
+  optimization_level: 0
+  memory_limit: 2GiB
+noise:
+  kind: depolarizing
+  single_qubit: 0.001
+  two_qubit: 0.01
+  readout: false
+checkpoint_every: 32
+log_interval: 120
+cache: ../../cache/iqp-test-noisy-gpu
+output: ../../runs/iqp-test-noisy-gpu
