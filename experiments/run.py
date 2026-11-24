@@ -109,13 +109,17 @@ def kernel_progress(log,split,name,part):
     return log.stage(f"[{split.id}/{part}] Kernel",event="kernel_progress",split=split.id,key=name,part=part)
 
 
+def kernel_identity(split,cfg,qcfg,data,stamp):
+    meta={"source":cfg.source,"split":split.id,"config":None if qcfg is None else qcfg.model_dump(mode="json"),"versions":versions(),"code":{k:v for k,v in stamp.items() if k.startswith("quantum/") or k=="utils/cache.py"}}
+    return key(meta,data),meta
+
+
 def pair(split,cfg,qcfg,root,cache,log,stamp):
     start=perf_counter()
     data,y=inputs(split,cfg,root,log)
     lookup_start=perf_counter()
     log.record("cache_lookup_start",{"split":split.id,"part":"train_val"})
-    meta={"source":cfg.source,"split":split.id,"config":None if qcfg is None else qcfg.model_dump(mode="json"),"versions":versions(),"code":{k:v for k,v in stamp.items() if k.startswith("quantum/") or k=="utils/cache.py"}}
-    name=key(meta,data)
+    name,meta=kernel_identity(split,cfg,qcfg,data,stamp)
     hit=cache.get(name)
     log.record("cache_lookup",{"split":split.id,"part":"train_val","key":name,"cached":hit is not None,"seconds":perf_counter()-lookup_start},f"[{split.id}/train_val] Kernel cache {'hit' if hit is not None else 'miss'}")
     if hit is not None:
@@ -186,7 +190,8 @@ def test_matrix(split,cfg,qcfg,root,cache,log,name,arrays,data):
     log.record("kernel_test",{"key":test_key,"reference":name,"split":split.id,"cached":hit is not None,"seconds":perf_counter()-start,"matrix_bytes":matrix.nbytes})
     return matrix,y,test_ids,test_key
 
-def execute(cfg,root,cache,log,stamp):
+def execute(cfg,root,cache,log,stamp,pair_fn=None):
+    pair_fn=pair if pair_fn is None else pair_fn
     with log.stage("Preparing experiment"):
         qcfgs,params,grids=plan(cfg,root)
         devices={q.backend.options.get("device","CPU") for q in qcfgs if q is not None}
@@ -203,7 +208,7 @@ def execute(cfg,root,cache,log,stamp):
     for qi,qcfg in enumerate(qcfgs):
         log.write(f"configs/kernel-{qi}.json",None if qcfg is None else qcfg.model_dump(mode="json"))
         for di,split in enumerate(cfg.splits):
-            name,arrays,origin,data,y=pair(split,cfg,qcfg,root,cache,log,stamp)
+            name,arrays,origin,data,y=pair_fn(split,cfg,qcfg,root,cache,log,stamp)
             if features is None:
                 features=data["features"]
             elif not np.array_equal(features,data["features"]):
@@ -238,7 +243,7 @@ def execute(cfg,root,cache,log,stamp):
     selected_rows={r["split"]:r for r in groups[(best["kernel"],best["svm"])]}
     final=[]
     for di,split in enumerate(cfg.splits):
-        name,arrays,origin,data,y=pair(split,cfg,qcfg,root,cache,log,stamp)
+        name,arrays,origin,data,y=pair_fn(split,cfg,qcfg,root,cache,log,stamp)
         with log.stage(f"[{split.id}] Refitting selected SVM",split=split.id):
             svm=SVM(param).fit(arrays["train"])
         fit=svm.stats.copy()
@@ -260,17 +265,19 @@ def execute(cfg,root,cache,log,stamp):
     log.table("results.csv",final)
     return summary
 
-def run(path,log_interval=120.0):
+def run(path,log_interval=120.0,pair_fn=None,execution=None):
     path=Path(path).resolve()
     cfg=Config.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
     root=path.parent
     log=Log.create(root/cfg.output,log_interval)
     stamp=code()
     log.write("config.json",{"path":str(path),"config":cfg.model_dump(mode="json"),"versions":versions(),"code":stamp,"log_interval_seconds":log.interval})
+    if execution is not None:
+        log.write("execution.json",execution)
     start=perf_counter()
     log.record("experiment",{"status":"started","config":str(path)},f"Run started | config={path.name} | output={log.path}")
     try:
-        summary=execute(cfg,root,Cache(root/cfg.cache),log,stamp)
+        summary=execute(cfg,root,Cache(root/cfg.cache),log,stamp,pair_fn=pair_fn)
     except KeyboardInterrupt:
         log.record("experiment",{"status":"interrupted","seconds":perf_counter()-start},f"Run interrupted | elapsed={perf_counter()-start:.0f}s | output={log.path}")
         raise

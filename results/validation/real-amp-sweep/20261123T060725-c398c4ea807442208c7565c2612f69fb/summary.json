@@ -1,0 +1,113 @@
+{
+  "selection": {
+    "kernel": 1,
+    "svm": 0,
+    "mean_val_ap": 0.8308305333828659,
+    "mean_val_pr_auc": 0.8294760573183974,
+    "converged": true,
+    "quantum": {
+      "n_features": 30,
+      "n_qubits": 30,
+      "scale": {
+        "kind": "none",
+        "range": [
+          0.0,
+          3.141592653589793
+        ],
+        "clip": false,
+        "bandwidth": 0.25
+      },
+      "map": {
+        "kind": "real-amp",
+        "reps": 1,
+        "entanglement": "linear",
+        "layout": null,
+        "options": {}
+      },
+      "backend": {
+        "kind": "aer",
+        "mode": "exact",
+        "method": "matrix_product_state",
+        "shots": null,
+        "seed": 42,
+        "batch": 1,
+        "optimize": 1,
+        "max_memory_mb": 4096,
+        "noise": [],
+        "noise_model": null,
+        "options": {
+          "device": "CPU",
+          "precision": "double",
+          "max_parallel_threads": 1,
+          "max_parallel_experiments": 1,
+          "matrix_product_state_truncation_threshold": 0.0,
+          "matrix_product_state_max_bond_dimension": null
+        }
+      },
+      "kernel": {
+        "kind": "fidelity",
+        "gamma": null,
+        "observables": []
+      }
+    },
+    "params": {
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0
+    },
+    "rule": "maximum mean validation AP across splits; first grid candidate wins ties"
+  },
+  "splits": [
+    {
+      "split": "split_0",
+      "kernel_key": "d210b3776e776e4b7d849b4bd88113be500ecf1ccb4e8690ddfebd909f8ff820",
+      "model": "model-0.joblib",
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0,
+      "val_ap": 0.8576647222725055,
+      "val_pr_auc": 0.8565321473508635,
+      "refit_seconds": 0.0017228000797331333,
+      "n_support": 47,
+      "iterations": 84
+    },
+    {
+      "split": "split_1",
+      "kernel_key": "8e66a0ac01386b9bd6f6125c6896aa1edf29ce3c1b171a82001cc135588b79c6",
+      "model": "model-1.joblib",
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0,
+      "val_ap": 0.8610662883538986,
+      "val_pr_auc": 0.8604134511188464,
+      "refit_seconds": 0.001704599941149354,
+      "n_support": 46,
+      "iterations": 85
+    },
+    {
+      "split": "split_2",
+      "kernel_key": "37a924ae3d3510e31981fc3dc9346b88ca5099b864f58a62ea846e0730ced94b",
+      "model": "model-2.joblib",
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0,
+      "val_ap": 0.7737605895221937,
+      "val_pr_auc": 0.7714825734854827,
+      "refit_seconds": 0.0015306000132113695,
+      "n_support": 50,
+      "iterations": 84
+    }
+  ],
+  "cache": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\cache\\real-amp-sweep-cpu",
+  "mean_test_ap": null,
+  "mean_test_pr_auc": null,
+  "seconds": 70999.04125220014
+}

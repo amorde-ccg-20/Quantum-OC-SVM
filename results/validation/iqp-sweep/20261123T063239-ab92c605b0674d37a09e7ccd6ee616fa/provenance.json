@@ -1,0 +1,26 @@
+{
+  "source_commit": "e91e18ccf9dad3a6a3e1be35392028d05a321d0a",
+  "source_branch": "featuremap-entanglement-sweeps",
+  "original_cpu_config": "configs/validation/iqp-sweep/iqp-sweep-rep-bw.yaml",
+  "original_cpu_config_sha256": "ad667512414a7c29f872b0190281b50b1c56d37cc8f2ab80c18ef649e2ca9fdf",
+  "original_cpu_config_url": "https://github.com/amorde-ccg-20/QML-workspace/blob/e91e18ccf9dad3a6a3e1be35392028d05a321d0a/configs/validation/iqp-sweep/iqp-sweep-rep-bw.yaml",
+  "inputs": {
+    "split_0": {
+      "path": "data/split_0/split_0.npz",
+      "sha256": "32ec1eb82c39b3a9dc810ec1aa383863850acf24c4368f74720ccfdf5b777c6b"
+    },
+    "split_1": {
+      "path": "data/split_1/split_1.npz",
+      "sha256": "c3c50628f164c4ff0bb3a518ae52c0cdaa556b4cf04d5913c7a5fbe2f637d952"
+    },
+    "split_2": {
+      "path": "data/split_2/split_2.npz",
+      "sha256": "0fc0d1a73e1f4a52c54395c517172da48244d34ff526611a600387e60a1573b2"
+    }
+  },
+  "preceding_gpu_sessions": [
+    "20261122T085904-be933c721ac6455bb7fa7f57080f823c",
+    "20261122T131605-e6464b4f27f145d6a39d2dd0eb89c30b",
+    "20261122T175824-118dfa9d20244620a237b21a27894b5c"
+  ]
+}

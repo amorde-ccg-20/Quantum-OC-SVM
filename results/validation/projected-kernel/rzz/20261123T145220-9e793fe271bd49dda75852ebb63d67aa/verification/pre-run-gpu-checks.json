@@ -1,0 +1,38 @@
+[
+  {
+    "family": "iqp",
+    "cpu_config": "configs/validation/projected-kernel/iqp-projected-cpu.yaml",
+    "gpu_config": "configs/validation/projected-kernel/iqp-projected-gpu.yaml",
+    "cpu_sha256": "f59b81a934f76d8e24e863d2f815902319a5b530657d820f57075c776c9840d8",
+    "gpu_sha256": "a375b8c9a3d810ab77a64cc093480bcb24824ba13897e5ea09e6ba95aaca3fd3",
+    "scientific_settings_unchanged": true,
+    "svm_and_splits_unchanged": true,
+    "n_qubits": 30,
+    "reps": 3,
+    "bandwidth": 0.1,
+    "projected_gamma": 0.05,
+    "observables": 90,
+    "max_projection_error": 2.7217377310262414e-10,
+    "max_kernel_error": 6.051270595719416e-12,
+    "gpu_smoke_seconds": 38.19241448799994,
+    "full_run_started": false
+  },
+  {
+    "family": "rzz",
+    "cpu_config": "configs/validation/projected-kernel/rzz-projected-cpu.yaml",
+    "gpu_config": "configs/validation/projected-kernel/rzz-projected-gpu.yaml",
+    "cpu_sha256": "d0c8bad8859ea4929f8481e6c472fbfc2873059a15dd1332d80d9889c1595a74",
+    "gpu_sha256": "8f3de1867715b66efe1a9a2b85c4e3fd7617a0da7c0bcc77801cba21be653055",
+    "scientific_settings_unchanged": true,
+    "svm_and_splits_unchanged": true,
+    "n_qubits": 30,
+    "reps": 1,
+    "bandwidth": 0.5,
+    "projected_gamma": 0.05,
+    "observables": 90,
+    "max_projection_error": 7.216449660063518e-15,
+    "max_kernel_error": 3.1086244689504383e-15,
+    "gpu_smoke_seconds": 7.294926092999958,
+    "full_run_started": false
+  }
+]

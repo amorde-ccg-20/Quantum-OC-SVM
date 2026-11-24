@@ -1,0 +1,23 @@
+{
+  "engine": "cuTensorNet direct amplitude",
+  "device": "GPU",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "precision": "double",
+  "memory_limit": "2GiB",
+  "checkpoint_every": 32,
+  "cpu_reuse": true,
+  "versions": {
+    "cuquantum-python-cu12": "24.8.0",
+    "cupy-cuda12x": "13.6.0",
+    "cutensornet-cu12": "2.5.0",
+    "cutensor-cu12": "2.8.1",
+    "numpy": "2.2.6",
+    "qiskit": "2.6.2"
+  },
+  "benchmark_report": "/home/ali/QML-workspace/research/iqp-rep-bw-cpu-gpu-benchmark.json",
+  "benchmark_sha256": "734fc351cec01248da3de05ef51340e90d83d5c5bc5f99a9cc87b468d0ec70e9",
+  "speed_guard": {
+    "window_pairs": 512,
+    "stop_after_slow_windows": 2
+  }
+}

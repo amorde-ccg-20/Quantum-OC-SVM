@@ -1,0 +1,150 @@
+{
+  "path": "/home/ali/QML-workspace/configs/validation/iqp-sweep/iqp-sweep-rep-bw-gpu.yaml",
+  "config": {
+    "source": "quantum",
+    "quantum": "../quantum.yaml",
+    "quantum_grid": {
+      "n_features": [
+        30
+      ],
+      "n_qubits": [
+        30
+      ],
+      "scale.kind": [
+        "none"
+      ],
+      "scale.clip": [
+        false
+      ],
+      "scale.bandwidth": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "map.kind": [
+        "angle"
+      ],
+      "map.reps": [
+        1,
+        2,
+        3
+      ],
+      "map.entanglement": [
+        "linear"
+      ],
+      "map.options": [
+        {
+          "axes": [
+            "z"
+          ],
+          "gate": "rzz",
+          "hadamard": true
+        }
+      ],
+      "backend.kind": [
+        "aer"
+      ],
+      "backend.method": [
+        "tensor_network"
+      ],
+      "backend.batch": [
+        1
+      ],
+      "backend.mode": [
+        "exact"
+      ],
+      "backend.shots": [
+        null
+      ],
+      "backend.noise": [
+        []
+      ],
+      "backend.options": [
+        {
+          "device": "GPU",
+          "precision": "double",
+          "n_qubits": 30,
+          "max_parallel_threads": 1,
+          "max_parallel_experiments": 1
+        }
+      ],
+      "kernel.kind": [
+        "fidelity"
+      ],
+      "kernel.gamma": [
+        null
+      ],
+      "kernel.observables": [
+        []
+      ],
+      "backend.optimize": [
+        0
+      ]
+    },
+    "svm": {
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0
+    },
+    "svm_grid": {},
+    "catalog": null,
+    "splits": [
+      {
+        "id": "split_0",
+        "data": "../../../data/split_0/split_0.npz",
+        "matrices": null
+      },
+      {
+        "id": "split_1",
+        "data": "../../../data/split_1/split_1.npz",
+        "matrices": null
+      },
+      {
+        "id": "split_2",
+        "data": "../../../data/split_2/split_2.npz",
+        "matrices": null
+      }
+    ],
+    "cache": "../../../cache/q0-entanglement-cpu",
+    "output": "../../../runs",
+    "test": false
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.9.1",
+    "qiskit": "2.6.2",
+    "qiskit-aer": null
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "8e0a573f16a4f76e38dc15be26072bcaec198cf54ed5ec42185e2247db1461c6",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "3a8c87ed959e71cf98463ea3d59efdb3057e8e6f1a9703a98716327e2cc0f8b1",
+    "quantum/maps.py": "4f99060b87ff67c067a17ce8df7ed5a52ef940e2f578addcd7100b2634a40654",
+    "classical/__init__.py": "0e8f52315635d25fe31a6b02012122251089ab553170daa008d37e8f56ebe9d1",
+    "classical/ocsvm.py": "db3008615196d2295b11d97d5eb4dac6b33423ef87aa4bf45eea893b7b89078c",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "4f8384e30ee02cd44570296d3e950c63b120d289306a52c9eca565367e0d6b05",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/benchmark_iqp_rep_bw.py": "235d5ce245ab99f24ed3c06ff6f51a78228c61dac2577948950cdafb951a51f6",
+    "experiments/direct_tn.py": "56670ecb24edbffad63f58d00f35b65d826375a1928d14c444ae357a6acaede4",
+    "experiments/fast_gpu.py": "b36057957f07c3df7cd849753a72766642c49ee4783ebf69b0af3be393c2e96b",
+    "experiments/gpu_preflight.py": "08464075157b1fef02ca87b5ae6dab9d7234bc5ff2f42daff448671bc0992582",
+    "experiments/make_minimal_split.py": "2af481d96f97a6e188596b14d2b65fac5061366271ad7a80c8c8de31f2d24b23",
+    "experiments/noisy_tn.py": "3f83d326c21ffbe4814220f5f915f406f42040a66c7e35db32e9e4e89993596d",
+    "experiments/parts.py": "67386df811f7488ba50a7811b912599fef1a34c9d1b4b03971cc5cef87c1f2bd",
+    "experiments/run.py": "a8d4d7bbaa0fe02f3b4cc4a61adb972d967f83528906a9d399b8987bf09a9e74",
+    "experiments/run_guarded_gpu.py": "be47c9ceedabf0e6285f6106da51735aba0c3f59cd10e650623bf33c41969bb8",
+    "experiments/run_test.py": "c605e98df0ca2bb9b02672ed3ec9ca418b1a5fe1793859a69a2a8669b18dcaf5",
+    "experiments/screen_featuremaps.py": "53b66822cb8882684f835ec0632540d72a70bbea76952bc21ee14b45817268e2",
+    "experiments/test_noisy_gpu.py": "1df5ec82d910d32ad4c823884682e0a0ccb33e587a1c2ab5ec830993e4125d4f",
+    "experiments/test_selected_gpu.py": "53c5f0f12375a69ec338b86065f4a96baad4e756abdbd4189d1b791cf233e3c2"
+  },
+  "log_interval_seconds": 120
+}

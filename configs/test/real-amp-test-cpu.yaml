@@ -1,0 +1,60 @@
+# Frozen validation-selected RealAmplitudes model; all three test splits.
+quantum:
+  n_features: 30
+  n_qubits: 30
+  scale:
+    kind: none
+    range:
+    - 0.0
+    - 3.141592653589793
+    clip: false
+    bandwidth: 0.25
+  map:
+    kind: real-amp
+    reps: 1
+    entanglement: linear
+    layout: null
+    options: {}
+  backend:
+    kind: aer
+    mode: exact
+    method: matrix_product_state
+    shots: null
+    seed: 42
+    batch: 1
+    optimize: 1
+    max_memory_mb: 4096
+    noise: []
+    noise_model: null
+    options:
+      device: CPU
+      precision: double
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+      matrix_product_state_truncation_threshold: 0.0
+      matrix_product_state_max_bond_dimension: null
+  kernel:
+    kind: fidelity
+    gamma: null
+    observables: []
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+splits:
+- id: split_0
+  data: ../../data/split_0/split_0.npz
+  model: ../../models/real-amp-test/model-0.joblib
+  reference: e44bc48b22cf0b6c22d99f68bd2b97b229662400d934dd703c85fa5f877a3085
+- id: split_1
+  data: ../../data/split_1/split_1.npz
+  model: ../../models/real-amp-test/model-1.joblib
+  reference: 19ee9e9e83d34308adf0e8de7b83e15856a2ade15b680a89d5d9ad14f7ead53a
+- id: split_2
+  data: ../../data/split_2/split_2.npz
+  model: ../../models/real-amp-test/model-2.joblib
+  reference: 8684f3289ee2e75274a256055d1748242ec303333b6e92cb3f41b96f5b463bc6
+cache: ../../cache/real-amp-test
+output: ../../runs/real-amp-test

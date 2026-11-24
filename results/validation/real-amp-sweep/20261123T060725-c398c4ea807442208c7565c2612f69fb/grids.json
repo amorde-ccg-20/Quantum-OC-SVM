@@ -1,0 +1,71 @@
+{
+  "quantum": {
+    "n_features": [
+      30
+    ],
+    "n_qubits": [
+      30
+    ],
+    "scale.kind": [
+      "none"
+    ],
+    "scale.clip": [
+      false
+    ],
+    "scale.bandwidth": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "map.kind": [
+      "real-amp"
+    ],
+    "map.reps": [
+      1
+    ],
+    "map.entanglement": [
+      "linear"
+    ],
+    "map.options": [
+      {}
+    ],
+    "backend.kind": [
+      "aer"
+    ],
+    "backend.method": [
+      "matrix_product_state"
+    ],
+    "backend.batch": [
+      1
+    ],
+    "backend.mode": [
+      "exact"
+    ],
+    "backend.shots": [
+      null
+    ],
+    "backend.noise": [
+      []
+    ],
+    "backend.options": [
+      {
+        "device": "CPU",
+        "precision": "double",
+        "max_parallel_threads": 1,
+        "max_parallel_experiments": 1,
+        "matrix_product_state_truncation_threshold": 0.0,
+        "matrix_product_state_max_bond_dimension": null
+      }
+    ],
+    "kernel.kind": [
+      "fidelity"
+    ],
+    "kernel.gamma": [
+      null
+    ],
+    "kernel.observables": [
+      []
+    ]
+  },
+  "svm": {}
+}

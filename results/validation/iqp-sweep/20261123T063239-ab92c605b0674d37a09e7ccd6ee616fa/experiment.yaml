@@ -1,0 +1,77 @@
+# GPU adaptation of iqp-sweep-rep-bw.yaml from GitHub commit 988c97b.
+# Same 9 IQP candidates, all three splits and fixed OC-SVM settings.
+# Use experiments.fast_gpu for direct scalar contraction, not Aer amplitude readout.
+source: quantum
+quantum: ../quantum.yaml
+quantum_grid:
+  n_features:
+  - 30
+  n_qubits:
+  - 30
+  scale.kind:
+  - none
+  scale.clip:
+  - false
+  scale.bandwidth:
+  - 0.1
+  - 0.25
+  - 0.5
+  map.kind:
+  - angle
+  map.reps:
+  - 1
+  - 2
+  - 3
+  map.entanglement:
+  - linear
+  map.options:
+  - axes:
+    - z
+    gate: rzz
+    hadamard: true
+  backend.kind:
+  - aer
+  backend.method:
+  - tensor_network
+  backend.batch:
+  - 1
+  backend.mode:
+  - exact
+  backend.shots:
+  - null
+  backend.noise:
+  - []
+  backend.options:
+  - device: GPU
+    precision: double
+    n_qubits: 30
+    max_parallel_threads: 1
+    max_parallel_experiments: 1
+  kernel.kind:
+  - fidelity
+  kernel.gamma:
+  - null
+  kernel.observables:
+  - []
+  backend.optimize:
+  - 0
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+svm_grid: {}
+splits:
+- id: split_0
+  data: ../../../data/split_0/split_0.npz
+  matrices: null
+- id: split_1
+  data: ../../../data/split_1/split_1.npz
+  matrices: null
+- id: split_2
+  data: ../../../data/split_2/split_2.npz
+  matrices: null
+cache: ../../../cache/q0-entanglement-cpu
+output: ../../../runs
+test: false

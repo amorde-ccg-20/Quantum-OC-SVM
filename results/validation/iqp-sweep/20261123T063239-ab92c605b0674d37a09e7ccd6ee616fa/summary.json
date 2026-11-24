@@ -1,0 +1,118 @@
+{
+  "selection": {
+    "kernel": 2,
+    "svm": 0,
+    "mean_val_ap": 0.8101602243414305,
+    "mean_val_pr_auc": 0.808375337144361,
+    "converged": true,
+    "quantum": {
+      "n_features": 30,
+      "n_qubits": 30,
+      "scale": {
+        "kind": "none",
+        "range": [
+          0.0,
+          3.141592653589793
+        ],
+        "clip": false,
+        "bandwidth": 0.1
+      },
+      "map": {
+        "kind": "angle",
+        "reps": 3,
+        "entanglement": "linear",
+        "layout": null,
+        "options": {
+          "axes": [
+            "z"
+          ],
+          "gate": "rzz",
+          "hadamard": true
+        }
+      },
+      "backend": {
+        "kind": "aer",
+        "mode": "exact",
+        "method": "tensor_network",
+        "shots": null,
+        "seed": 42,
+        "batch": 1,
+        "optimize": 0,
+        "max_memory_mb": 4096,
+        "noise": [],
+        "noise_model": null,
+        "options": {
+          "device": "GPU",
+          "precision": "double",
+          "n_qubits": 30,
+          "max_parallel_threads": 1,
+          "max_parallel_experiments": 1
+        }
+      },
+      "kernel": {
+        "kind": "fidelity",
+        "gamma": null,
+        "observables": []
+      }
+    },
+    "params": {
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0
+    },
+    "rule": "maximum mean validation AP across splits; first grid candidate wins ties"
+  },
+  "splits": [
+    {
+      "split": "split_0",
+      "kernel_key": "50e07130f6aa03ccba4d01bd4052ff54125c256c3ba31d4bf7a3116a542d4f22",
+      "model": "model-0.joblib",
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0,
+      "val_ap": 0.8461184005835558,
+      "val_pr_auc": 0.8448044121979214,
+      "refit_seconds": 0.0005151709992787801,
+      "n_support": 16,
+      "iterations": 28
+    },
+    {
+      "split": "split_1",
+      "kernel_key": "b224735c3a4df5097ef458a7a7cff2c3c3d1aa8d51382ef7ad69f69477459203",
+      "model": "model-1.joblib",
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0,
+      "val_ap": 0.8478159084037242,
+      "val_pr_auc": 0.8470956985535303,
+      "refit_seconds": 0.0005160119981155731,
+      "n_support": 17,
+      "iterations": 35
+    },
+    {
+      "split": "split_2",
+      "kernel_key": "baba5af7f0ffc15cdc12afc393d30434cacbe15b76a06a9195c211df45029edd",
+      "model": "model-2.joblib",
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0,
+      "val_ap": 0.7365463640370113,
+      "val_pr_auc": 0.7332259006816314,
+      "refit_seconds": 0.000491796999995131,
+      "n_support": 20,
+      "iterations": 32
+    }
+  ],
+  "cache": "/home/ali/QML-workspace/cache/q0-entanglement-cpu",
+  "mean_test_ap": null,
+  "mean_test_pr_auc": null,
+  "seconds": 17213.187648265
+}

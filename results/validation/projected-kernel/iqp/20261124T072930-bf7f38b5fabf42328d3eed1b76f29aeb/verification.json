@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "family": "iqp",
+  "results": [
+    {
+      "split": "split_0",
+      "kernel_key": "e26c40c866d4b067b1d6ede447ee7f8d8d99497e5096285a41e4af459e47dd2d",
+      "val_ap": 0.8628857492545302,
+      "val_pr_auc": 0.8618795063108543,
+      "scores_verified": 550
+    },
+    {
+      "split": "split_1",
+      "kernel_key": "b4564b75885beee13f7bc3bc14edc97afeb7b7dc9cce0667b1f90de93df52d40",
+      "val_ap": 0.8442946620230537,
+      "val_pr_auc": 0.843368355612835,
+      "scores_verified": 550
+    },
+    {
+      "split": "split_2",
+      "kernel_key": "d50cd975752ee61a38edf2c9ce1108a00b3ce7335ac66d95c5a67ce5d671a8e1",
+      "val_ap": 0.7447956879003141,
+      "val_pr_auc": 0.7414113956227129,
+      "scores_verified": 550
+    }
+  ],
+  "selected_models_verified": 3,
+  "train_projection_shape": [
+    200,
+    90
+  ],
+  "test_evaluated": false,
+  "checks": [
+    "success event and all three unique validation splits",
+    "original CPU scientific/kernel/SVM/split settings unchanged",
+    "runtime code stamps and cache hashes/input-derived keys",
+    "projection bounds and Gaussian training kernel reconstructed from saved projections",
+    "all saved scores reproduced by SVM refits and original serialized models",
+    "score labels and IDs, AP/PR-AUC and candidate means recomputed",
+    "source input and original CPU-config hashes"
+  ]
+}

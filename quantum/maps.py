@@ -1,7 +1,7 @@
 from itertools import combinations
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
-from qiskit.circuit.library import pauli_feature_map,z_feature_map,zz_feature_map
+from qiskit.circuit.library import pauli_feature_map,real_amplitudes,z_feature_map,zz_feature_map
 
 class FeatureMap:
     def __init__(self,cfg,n_features,n_qubits):
@@ -32,8 +32,20 @@ class FeatureMap:
             edges.append((n-1,0))
         return edges
 
+    def build_real_amp(self):
+        qc=QuantumCircuit(self.n_qubits)
+        base=real_amplitudes(self.n_qubits,reps=self.cfg.reps,entanglement=self.edges(),parameter_prefix="d")
+        parameters=list(base.parameters)
+        for row in self.layout:
+            values=[0 if i is None else self.params[i] for i in row]
+            # Data reupload binds each RY layer, including the final one, to the same input row.
+            qc.compose(base.assign_parameters(dict(zip(parameters,values*(self.cfg.reps+1)))),inplace=True)
+        return qc
+
     def build(self):
         cfg=self.cfg
+        if cfg.kind=="real-amp":
+            return self.build_real_amp()
         qc=QuantumCircuit(self.n_qubits)
         if cfg.kind!="angle":
             fn={"z":z_feature_map,"zz":zz_feature_map,"pauli":pauli_feature_map}[cfg.kind]

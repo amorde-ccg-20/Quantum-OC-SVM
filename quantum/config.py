@@ -24,7 +24,7 @@ class ScaleCfg(Model):
         return self
 
 class MapCfg(Model):
-    kind:Literal["angle","z","zz","pauli"]
+    kind:Literal["angle","real-amp","z","zz","pauli"]
     reps:PositiveInt
     entanglement:str|list[tuple[int,int]]
     layout:list[list[int|None]]|None
@@ -34,7 +34,7 @@ class MapCfg(Model):
     def check(self):
         if isinstance(self.entanglement,str) and self.entanglement not in {"none","linear","reverse_linear","circular","full"}:
             raise ValueError("unsupported entanglement")
-        keys={"axes","gate","hadamard"} if self.kind=="angle" else {"alpha"}
+        keys={"axes","gate","hadamard"} if self.kind=="angle" else (set() if self.kind=="real-amp" else {"alpha"})
         if self.kind=="pauli":
             keys.add("paulis")
         if set(self.options)!=keys:
@@ -45,7 +45,7 @@ class MapCfg(Model):
                 raise ValueError("axes must be a nonempty list of x, y or z")
             if self.options["gate"] not in ("cx","cz","rzz") or type(self.options["hadamard"]) is not bool:
                 raise ValueError("angle requires gate cx/cz/rzz and boolean hadamard")
-        else:
+        elif self.kind!="real-amp":
             alpha=self.options["alpha"]
             if type(alpha) not in (int,float) or not isfinite(alpha) or alpha<=0:
                 raise ValueError("alpha must be finite and positive")

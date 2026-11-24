@@ -1,0 +1,25 @@
+{
+  "branch": "featuremap-entanglement-sweeps",
+  "commit": "58d42ddee830110dae7a5699ca26e11f6367b27a",
+  "family": "rzz",
+  "original_cpu_config": "configs/validation/projected-kernel/rzz-projected-cpu.yaml",
+  "original_cpu_sha256": "d0c8bad8859ea4929f8481e6c472fbfc2873059a15dd1332d80d9889c1595a74",
+  "original_cpu_config_url": "https://github.com/amorde-ccg-20/QML-workspace/blob/58d42ddee830110dae7a5699ca26e11f6367b27a/configs/validation/projected-kernel/rzz-projected-cpu.yaml",
+  "input_datasets": {
+    "split_0": {
+      "path": "data/split_0/split_0.npz",
+      "sha256": "32ec1eb82c39b3a9dc810ec1aa383863850acf24c4368f74720ccfdf5b777c6b"
+    },
+    "split_1": {
+      "path": "data/split_1/split_1.npz",
+      "sha256": "c3c50628f164c4ff0bb3a518ae52c0cdaa556b4cf04d5913c7a5fbe2f637d952"
+    },
+    "split_2": {
+      "path": "data/split_2/split_2.npz",
+      "sha256": "0fc0d1a73e1f4a52c54395c517172da48244d34ff526611a600387e60a1573b2"
+    }
+  },
+  "preceding_sessions": [],
+  "scientific_settings_unchanged": true,
+  "backend": "Aer tensor_network/GPU exact expectation values; not the direct fidelity runner"
+}

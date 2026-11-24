@@ -1,0 +1,45 @@
+{
+  "n_features": 30,
+  "n_qubits": 30,
+  "scale": {
+    "kind": "none",
+    "range": [
+      0.0,
+      3.141592653589793
+    ],
+    "clip": false,
+    "bandwidth": 0.5
+  },
+  "map": {
+    "kind": "real-amp",
+    "reps": 1,
+    "entanglement": "linear",
+    "layout": null,
+    "options": {}
+  },
+  "backend": {
+    "kind": "aer",
+    "mode": "exact",
+    "method": "matrix_product_state",
+    "shots": null,
+    "seed": 42,
+    "batch": 1,
+    "optimize": 1,
+    "max_memory_mb": 4096,
+    "noise": [],
+    "noise_model": null,
+    "options": {
+      "device": "CPU",
+      "precision": "double",
+      "max_parallel_threads": 1,
+      "max_parallel_experiments": 1,
+      "matrix_product_state_truncation_threshold": 0.0,
+      "matrix_product_state_max_bond_dimension": null
+    }
+  },
+  "kernel": {
+    "kind": "fidelity",
+    "gamma": null,
+    "observables": []
+  }
+}

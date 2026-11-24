@@ -1,0 +1,50 @@
+{
+  "n_features": 30,
+  "n_qubits": 30,
+  "scale": {
+    "kind": "none",
+    "range": [
+      0.0,
+      3.141592653589793
+    ],
+    "clip": false,
+    "bandwidth": 0.1
+  },
+  "map": {
+    "kind": "angle",
+    "reps": 3,
+    "entanglement": "linear",
+    "layout": null,
+    "options": {
+      "axes": [
+        "z"
+      ],
+      "gate": "rzz",
+      "hadamard": true
+    }
+  },
+  "backend": {
+    "kind": "aer",
+    "mode": "exact",
+    "method": "tensor_network",
+    "shots": null,
+    "seed": 42,
+    "batch": 1,
+    "optimize": 0,
+    "max_memory_mb": 4096,
+    "noise": [],
+    "noise_model": null,
+    "options": {
+      "device": "GPU",
+      "precision": "double",
+      "n_qubits": 30,
+      "max_parallel_threads": 1,
+      "max_parallel_experiments": 1
+    }
+  },
+  "kernel": {
+    "kind": "fidelity",
+    "gamma": null,
+    "observables": []
+  }
+}

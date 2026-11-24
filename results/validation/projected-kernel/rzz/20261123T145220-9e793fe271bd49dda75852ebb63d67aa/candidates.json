@@ -1,0 +1,9 @@
+[
+  {
+    "kernel": 0,
+    "svm": 0,
+    "mean_val_ap": 0.8409007729293402,
+    "mean_val_pr_auc": 0.8398105894004518,
+    "converged": true
+  }
+]
