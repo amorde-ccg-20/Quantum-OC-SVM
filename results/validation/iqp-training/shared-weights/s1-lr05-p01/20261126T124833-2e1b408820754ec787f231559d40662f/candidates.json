@@ -1,0 +1,296 @@
+[
+  {
+    "kernel": 0,
+    "svm": 0,
+    "mean_val_ap": 0.8173253663926326,
+    "mean_val_pr_auc": 0.8155530858488008,
+    "converged": true
+  },
+  {
+    "kernel": 1,
+    "svm": 0,
+    "mean_val_ap": 0.817381606944414,
+    "mean_val_pr_auc": 0.8157057086682111,
+    "converged": true
+  },
+  {
+    "kernel": 2,
+    "svm": 0,
+    "mean_val_ap": 0.8226037207890892,
+    "mean_val_pr_auc": 0.8209495000268517,
+    "converged": true
+  },
+  {
+    "kernel": 3,
+    "svm": 0,
+    "mean_val_ap": 0.814788835264045,
+    "mean_val_pr_auc": 0.8131048504093293,
+    "converged": true
+  },
+  {
+    "kernel": 4,
+    "svm": 0,
+    "mean_val_ap": 0.8243558700327931,
+    "mean_val_pr_auc": 0.8226955529400483,
+    "converged": true
+  },
+  {
+    "kernel": 5,
+    "svm": 0,
+    "mean_val_ap": 0.8219809308489882,
+    "mean_val_pr_auc": 0.8203024421737958,
+    "converged": true
+  },
+  {
+    "kernel": 6,
+    "svm": 0,
+    "mean_val_ap": 0.8220425678290905,
+    "mean_val_pr_auc": 0.8205033619547134,
+    "converged": true
+  },
+  {
+    "kernel": 7,
+    "svm": 0,
+    "mean_val_ap": 0.8217052479326982,
+    "mean_val_pr_auc": 0.8200920506951407,
+    "converged": true
+  },
+  {
+    "kernel": 8,
+    "svm": 0,
+    "mean_val_ap": 0.8202604938556272,
+    "mean_val_pr_auc": 0.818595516767175,
+    "converged": true
+  },
+  {
+    "kernel": 9,
+    "svm": 0,
+    "mean_val_ap": 0.8171378124879395,
+    "mean_val_pr_auc": 0.8154272246432713,
+    "converged": true
+  },
+  {
+    "kernel": 10,
+    "svm": 0,
+    "mean_val_ap": 0.8216498983210241,
+    "mean_val_pr_auc": 0.8198774238791348,
+    "converged": true
+  },
+  {
+    "kernel": 11,
+    "svm": 0,
+    "mean_val_ap": 0.8193558205657713,
+    "mean_val_pr_auc": 0.8177845838515729,
+    "converged": true
+  },
+  {
+    "kernel": 12,
+    "svm": 0,
+    "mean_val_ap": 0.8246623928309275,
+    "mean_val_pr_auc": 0.8230211681113183,
+    "converged": true
+  },
+  {
+    "kernel": 13,
+    "svm": 0,
+    "mean_val_ap": 0.8175229531815548,
+    "mean_val_pr_auc": 0.8159701220443557,
+    "converged": true
+  },
+  {
+    "kernel": 14,
+    "svm": 0,
+    "mean_val_ap": 0.8220978959670994,
+    "mean_val_pr_auc": 0.8202710324564356,
+    "converged": true
+  },
+  {
+    "kernel": 15,
+    "svm": 0,
+    "mean_val_ap": 0.8205223083366793,
+    "mean_val_pr_auc": 0.8188816482405629,
+    "converged": true
+  },
+  {
+    "kernel": 16,
+    "svm": 0,
+    "mean_val_ap": 0.8237392904045308,
+    "mean_val_pr_auc": 0.8221558920638584,
+    "converged": true
+  },
+  {
+    "kernel": 17,
+    "svm": 0,
+    "mean_val_ap": 0.8214880093107948,
+    "mean_val_pr_auc": 0.8197724575561466,
+    "converged": true
+  },
+  {
+    "kernel": 18,
+    "svm": 0,
+    "mean_val_ap": 0.8192954715576505,
+    "mean_val_pr_auc": 0.8175664373938986,
+    "converged": true
+  },
+  {
+    "kernel": 19,
+    "svm": 0,
+    "mean_val_ap": 0.825720280408141,
+    "mean_val_pr_auc": 0.8242932867938618,
+    "converged": true
+  },
+  {
+    "kernel": 20,
+    "svm": 0,
+    "mean_val_ap": 0.8133417862369671,
+    "mean_val_pr_auc": 0.8112861378328443,
+    "converged": true
+  },
+  {
+    "kernel": 21,
+    "svm": 0,
+    "mean_val_ap": 0.8196210291197262,
+    "mean_val_pr_auc": 0.8177953285692642,
+    "converged": true
+  },
+  {
+    "kernel": 22,
+    "svm": 0,
+    "mean_val_ap": 0.824181915325488,
+    "mean_val_pr_auc": 0.8226694863250011,
+    "converged": true
+  },
+  {
+    "kernel": 23,
+    "svm": 0,
+    "mean_val_ap": 0.8202750969865328,
+    "mean_val_pr_auc": 0.8185064426080699,
+    "converged": true
+  },
+  {
+    "kernel": 24,
+    "svm": 0,
+    "mean_val_ap": 0.8175812377682959,
+    "mean_val_pr_auc": 0.8157406572405087,
+    "converged": true
+  },
+  {
+    "kernel": 25,
+    "svm": 0,
+    "mean_val_ap": 0.8172349705322226,
+    "mean_val_pr_auc": 0.8155638257549324,
+    "converged": true
+  },
+  {
+    "kernel": 26,
+    "svm": 0,
+    "mean_val_ap": 0.8257597455756064,
+    "mean_val_pr_auc": 0.8241645353793049,
+    "converged": true
+  },
+  {
+    "kernel": 27,
+    "svm": 0,
+    "mean_val_ap": 0.8208183099910776,
+    "mean_val_pr_auc": 0.8189874843797448,
+    "converged": true
+  },
+  {
+    "kernel": 28,
+    "svm": 0,
+    "mean_val_ap": 0.822093884044994,
+    "mean_val_pr_auc": 0.8206111758857819,
+    "converged": true
+  },
+  {
+    "kernel": 29,
+    "svm": 0,
+    "mean_val_ap": 0.8205122577779985,
+    "mean_val_pr_auc": 0.8188963483185647,
+    "converged": true
+  },
+  {
+    "kernel": 30,
+    "svm": 0,
+    "mean_val_ap": 0.8236827573090547,
+    "mean_val_pr_auc": 0.8220242138504235,
+    "converged": true
+  },
+  {
+    "kernel": 31,
+    "svm": 0,
+    "mean_val_ap": 0.8168336984599901,
+    "mean_val_pr_auc": 0.8150582112433294,
+    "converged": true
+  },
+  {
+    "kernel": 32,
+    "svm": 0,
+    "mean_val_ap": 0.8246628162879593,
+    "mean_val_pr_auc": 0.8230669709525662,
+    "converged": true
+  },
+  {
+    "kernel": 33,
+    "svm": 0,
+    "mean_val_ap": 0.8189154980330503,
+    "mean_val_pr_auc": 0.8170810172690034,
+    "converged": true
+  },
+  {
+    "kernel": 34,
+    "svm": 0,
+    "mean_val_ap": 0.8257333429901803,
+    "mean_val_pr_auc": 0.8242262577893928,
+    "converged": true
+  },
+  {
+    "kernel": 35,
+    "svm": 0,
+    "mean_val_ap": 0.8196328825879994,
+    "mean_val_pr_auc": 0.8179783798107513,
+    "converged": true
+  },
+  {
+    "kernel": 36,
+    "svm": 0,
+    "mean_val_ap": 0.8265709215625692,
+    "mean_val_pr_auc": 0.8250112692615241,
+    "converged": true
+  },
+  {
+    "kernel": 37,
+    "svm": 0,
+    "mean_val_ap": 0.8258091697486226,
+    "mean_val_pr_auc": 0.824233766637474,
+    "converged": true
+  },
+  {
+    "kernel": 38,
+    "svm": 0,
+    "mean_val_ap": 0.8189865899294423,
+    "mean_val_pr_auc": 0.817284779286655,
+    "converged": true
+  },
+  {
+    "kernel": 39,
+    "svm": 0,
+    "mean_val_ap": 0.8259773158935638,
+    "mean_val_pr_auc": 0.8243569182558889,
+    "converged": true
+  },
+  {
+    "kernel": 40,
+    "svm": 0,
+    "mean_val_ap": 0.820983220744492,
+    "mean_val_pr_auc": 0.819404706266074,
+    "converged": true
+  },
+  {
+    "kernel": 41,
+    "svm": 0,
+    "mean_val_ap": 0.8205857519343572,
+    "mean_val_pr_auc": 0.8187863539017766,
+    "converged": true
+  }
+]

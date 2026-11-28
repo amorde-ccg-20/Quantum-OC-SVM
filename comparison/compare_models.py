@@ -52,10 +52,14 @@ SKIP_CLASSICAL = {"rbf_ocsvm_ref"}
 # key -> (directory with scores/<split>-test.npz and the stored per-split APs, description)
 # quantum: <dir>/summary.json   rbf: rbf-baseline/artifacts/strong/final_models_per_split.csv
 QUANTUM = {
-    "q0": ("results/test/q0-baseline-test", "RY angle encoding, no entanglement"),
-    "rzz": ("results/test/rzz-best-test", "RY angle encoding + linear RZZ entanglement"),
-    "iqp": ("results/test/iqp-best-test", "IQP-inspired map (H, RZ, linear RZZ, 2 repetitions)"),
-    "pauli": ("results/test/pauli-best-test", "Pauli [Z, XX] map, linear entanglement"),
+    "q0": ("results/test/q0-map/q0-baseline-test", "RY angle encoding, no entanglement"),
+    "rzz": ("results/test/rzz-map/rzz-best-test", "RY angle encoding + linear RZZ entanglement"),
+    "iqp": ("results/test/iqp-map/iqp-best-test", "IQP-inspired map (H, RZ, linear RZZ, 2 repetitions)"),
+    "iqp_trainable": ("results/test/iqp-map/iqp-learning/s6-best-test-cpu",
+                      "Trainable projected IQP map (independent per-repetition weights, S6)"),
+    "pauli": ("results/test/pauli-map/pauli-best-test", "Pauli [Z, XX] map, linear entanglement"),
+    "realamp": ("results/test/real-amp-map/real-amp-best-noiseless-test",
+                "RealAmplitudes map (linear entanglement)"),
     "pauli_noisy": ("results/noisy-sim/pauli-noisy-sim",
                     "Pauli [Z, XX] map under depolarizing noise (frozen models, test only)"),
 }
@@ -64,7 +68,7 @@ RBF = {
     "rbf_shared": ("rbf-shared", "standard scaling, one configuration shared by all splits"),
     "rbf_tuned": ("rbf-tuned", "quantile transform, Time dropped, one shared configuration"),
 }
-QUANTUM_MODELS = ["q0", "rzz", "iqp", "pauli"]          # noiseless, frozen models
+QUANTUM_MODELS = ["q0", "rzz", "iqp", "iqp_trainable", "realamp", "pauli"]  # noiseless, frozen models
 SYNOPSIS_BASELINES = ("rbf_paper", "iforest")            # the synopsis falsifier baselines
 ALL_BASELINES = ("rbf_paper", "rbf_shared", "rbf_tuned", "iforest", "autoencoder", "mahalanobis")
 
@@ -143,7 +147,9 @@ def main() -> None:
 
     # Paired bootstrap on every split: same resamples for both models.
     pairs = [("q0", b) for b in ("rbf_paper", "rbf_tuned", "iforest", "autoencoder", "mahalanobis")]
-    pairs += [("rzz", "q0"), ("iqp", "q0"), ("pauli", "q0"), ("pauli_noisy", "pauli")]
+    pairs += [("rzz", "q0"), ("iqp", "q0"), ("iqp_trainable", "iqp"),
+              ("iqp_trainable", "realamp"), ("iqp_trainable", "q0"),
+              ("pauli", "q0"), ("pauli_noisy", "pauli")]
     pw = ev.pairwise_table(splits, pairs, scores_dir=SCORES)
     pw.to_csv(TABLES / "pairwise_bootstrap.csv", index=False)
     print("\nPaired bootstrap (ΔAP = A - B, 95% CI per split)\n")
@@ -173,7 +179,8 @@ def main() -> None:
     print(verdicts.to_string(index=False))
 
     # Figures
-    curves = ["q0", "rzz", "iqp", "pauli", "mahalanobis", "autoencoder", "rbf_tuned", "iforest"]
+    curves = ["q0", "rzz", "iqp", "iqp_trainable", "realamp", "pauli",
+              "mahalanobis", "autoencoder", "rbf_tuned", "iforest"]
     ev.plot_pr_curves(splits, curves, SCORES, "test", FIGURES / "pr_curves_test.png",
                       "Fraud-positive precision-recall curves (test)")
     ev.plot_ap_summary(ps, summary, FIGURES / "ap_summary_test.png", "test_ap",

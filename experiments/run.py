@@ -12,6 +12,7 @@ from classical.ocsvm import array,labels
 from utils.cache import Cache,key
 from utils.config import Choice,catalog,resolve,sweep
 from utils.logs import Log,versions
+from experiments.feature_learning import LearningCfg,validate_plan,learn_candidates
 
 class Model(BaseModel):
     model_config=ConfigDict(extra="forbid",allow_inf_nan=False)
@@ -37,6 +38,7 @@ class Config(Model):
     cache:str
     output:str
     test:bool
+    feature_learning:LearningCfg|None=None
 
     @model_validator(mode="after")
     def check(self):
@@ -57,7 +59,9 @@ def plan(cfg,root):
         configs=[c.model_copy(update={"backend":c.backend.resolve(root)}) for c in configs]
     else:
         configs=[None]
-    return configs,list(sweep(cfg.svm,grids["svm"])),grids
+    params=list(sweep(cfg.svm,grids["svm"]))
+    validate_plan(cfg,configs,params)
+    return configs,params,grids
 
 def code():
     root=Path(__file__).resolve().parents[1]
@@ -202,6 +206,9 @@ def execute(cfg,root,cache,log,stamp,pair_fn=None):
             from experiments.gpu_preflight import check as check_gpu
             check_gpu(cfg,root,qcfgs)
     log.write("grids.json",grids)
+    if cfg.feature_learning is not None:
+        with log.stage("Optimizing feature map weights using train/validation only"):
+            qcfgs=learn_candidates(cfg,root,cache,log,stamp,qcfgs[0],params[0],pair_fn)
     groups={}
     rows=[]
     features=None

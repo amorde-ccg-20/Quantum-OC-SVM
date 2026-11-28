@@ -1,0 +1,439 @@
+{
+  "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\configs\\validation\\projected-kernel\\iqp-independent-reps-s5-lr20-cpu.yaml",
+  "config": {
+    "source": "quantum",
+    "quantum": "../quantum.yaml",
+    "quantum_grid": {
+      "n_features": [
+        30
+      ],
+      "n_qubits": [
+        30
+      ],
+      "scale.kind": [
+        "none"
+      ],
+      "scale.clip": [
+        false
+      ],
+      "scale.bandwidth": [
+        0.1
+      ],
+      "map.kind": [
+        "angle"
+      ],
+      "map.reps": [
+        3
+      ],
+      "map.entanglement": [
+        "linear"
+      ],
+      "map.options": [
+        {
+          "axes": [
+            "z"
+          ],
+          "gate": "rzz",
+          "hadamard": true,
+          "feature_weights": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "interaction_weights": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "backend.kind": [
+        "aer"
+      ],
+      "backend.method": [
+        "matrix_product_state"
+      ],
+      "backend.batch": [
+        1
+      ],
+      "backend.mode": [
+        "exact"
+      ],
+      "backend.shots": [
+        null
+      ],
+      "backend.noise": [
+        []
+      ],
+      "backend.options": [
+        {
+          "device": "CPU",
+          "precision": "double",
+          "max_parallel_threads": 1,
+          "max_parallel_experiments": 1,
+          "matrix_product_state_truncation_threshold": 0.0,
+          "matrix_product_state_max_bond_dimension": null
+        }
+      ],
+      "kernel.kind": [
+        "projected"
+      ],
+      "kernel.gamma": [
+        0.05
+      ],
+      "kernel.observables": [
+        [
+          "XIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IXIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIXIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIXIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIXIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIXIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIXIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIXIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIXIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIXIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIXIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIXIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIXIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIXIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIXIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIXIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIXIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIXIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIXIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIXIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIXIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIXIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIXIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIXIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIXIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIXIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIXIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIXII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIIXI",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIX",
+          "YIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IYIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIYIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIYIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIYIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIYIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIYIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIYIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIYIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIYIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIYIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIYIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIYIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIYIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIYIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIYIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIYIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIYIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIYIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIYIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIYIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIYIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIYIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIYIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIYIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIYIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIYIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIYII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIIYI",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIY",
+          "ZIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IZIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIZIIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIZIIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIZIIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIZIIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIZIIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIZIIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIZIIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIZIIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIZIIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIZIIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIZIIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIZIIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIZIIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIZIIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIZIIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIZIIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIZIIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIZIIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIZIIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIZIIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIZIIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIZIIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIZIIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIZIIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIZIII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIZII",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIIZI",
+          "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIZ"
+        ]
+      ]
+    },
+    "svm": {
+      "nu": 0.05,
+      "tol": 0.001,
+      "max_iter": -1,
+      "shrinking": true,
+      "cache_size": 200.0
+    },
+    "svm_grid": {},
+    "catalog": null,
+    "splits": [
+      {
+        "id": "split_0",
+        "data": "../../../data/split_0/split_0.npz",
+        "matrices": null
+      },
+      {
+        "id": "split_1",
+        "data": "../../../data/split_1/split_1.npz",
+        "matrices": null
+      },
+      {
+        "id": "split_2",
+        "data": "../../../data/split_2/split_2.npz",
+        "matrices": null
+      }
+    ],
+    "cache": "../../../cache/iqp-projected-independent-reps-cpu",
+    "output": "../../../runs/iqp-independent-reps-optimizer-sweep/s5-lr20",
+    "test": false,
+    "feature_learning": {
+      "optimizer": "spsa",
+      "objective": "mean_val_ap",
+      "iterations": 20,
+      "learning_rate": 2.0,
+      "perturbation": 0.2,
+      "bounds": [
+        0.25,
+        2.0
+      ],
+      "seed": 42
+    }
+  },
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "qiskit": "2.5.1",
+    "qiskit-aer": "0.17.2"
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "f53aa9911ceaeba65bad4125af2d7f51f94e50697c37abafc790dd0d8163f153",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "3a8c87ed959e71cf98463ea3d59efdb3057e8e6f1a9703a98716327e2cc0f8b1",
+    "quantum/maps.py": "c6ad5397418eb8fe86747a661be1af5238e2c384ef3d62b3b8b51f39f29139d4",
+    "classical/__init__.py": "0e8f52315635d25fe31a6b02012122251089ab553170daa008d37e8f56ebe9d1",
+    "classical/ocsvm.py": "db3008615196d2295b11d97d5eb4dac6b33423ef87aa4bf45eea893b7b89078c",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "0631c1e377d0454b67e2cad3b5096f0499240caba62e5333a6c03b6fbe96db7f",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/benchmark_iqp_rep_bw.py": "3bb64901fec6db620fc82f9cd166644e00474c7d22168467ad0c2864280adf14",
+    "experiments/cpu_preflight.py": "265a97e549a1f1ed1990858787be59eca6761b2667b5f5458ad12917cdd8faa3",
+    "experiments/direct_tn.py": "404355481bf93477f8eea8f63394fd457d7ee1831fefba681d93ee13282d6aab",
+    "experiments/fast_gpu.py": "348acbf98ba6d7e3455cf99279de99432ba1bdda44043c92bcd65d1a9b9dc515",
+    "experiments/feature_learning.py": "e7915ce7786ec8e509f4563fa08c591760e921a0cfec0a989884bd53b5eaff92",
+    "experiments/gpu_preflight.py": "f00ca9d743a2be0f0d7e5fda9bc772ff48b6b99e5a1459e5bf55b16515a84a2a",
+    "experiments/noisy_tn.py": "e3c51ba92f52cc63ecf874c3250ad696f10d8142533cdac8333f8ca734019490",
+    "experiments/run.py": "3e2720f6dd5833471e4685adbf4d45af85c366770fe873c033152e549acc40f6",
+    "experiments/run_guarded_gpu.py": "71459c8da028c26bbff6025d8cfb4914530b37dcfd04d23fc887040c80ff8b5c",
+    "experiments/run_test.py": "c605e98df0ca2bb9b02672ed3ec9ca418b1a5fe1793859a69a2a8669b18dcaf5",
+    "experiments/test_noisy_gpu.py": "720b0ba6033f997c27f3ee59c8ca8f036c6211e77a24d266c6f38cf71bd0266e",
+    "experiments/test_selected_gpu.py": "f981e127663b56bf8bd57d78ab89532008570d0cefc1e747216df6acc8601881"
+  },
+  "log_interval_seconds": 120.0
+}

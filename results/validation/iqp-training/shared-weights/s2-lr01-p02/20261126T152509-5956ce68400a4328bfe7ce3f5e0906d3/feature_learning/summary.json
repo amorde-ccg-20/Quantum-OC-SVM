@@ -1,0 +1,19 @@
+{
+  "optimizer": {
+    "optimizer": "spsa",
+    "objective": "mean_val_ap",
+    "iterations": 20,
+    "learning_rate": 0.1,
+    "perturbation": 0.2,
+    "bounds": [
+      0.25,
+      2.0
+    ],
+    "seed": 42
+  },
+  "n_weights": 59,
+  "evaluated_candidates": 42,
+  "initial_mean_val_ap": 0.8173253663926326,
+  "best_candidate": 2,
+  "selection_rule": "maximum mean validation AP among all evaluated configurations, including initial; first wins ties"
+}

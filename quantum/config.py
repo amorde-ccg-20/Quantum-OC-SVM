@@ -37,6 +37,23 @@ class MapCfg(Model):
         keys={"axes","gate","hadamard"} if self.kind=="angle" else (set() if self.kind=="real-amp" else {"alpha"})
         if self.kind=="pauli":
             keys.add("paulis")
+        weight_keys={"feature_weights","interaction_weights"}
+        if weight_keys.intersection(self.options):
+            if self.kind!="angle" or self.options.get("gate")!="rzz" or not weight_keys.issubset(self.options):
+                raise ValueError("both weight vectors require the custom angle map with RZZ interactions")
+            keys.update(weight_keys)
+            # Shared weights are vectors; independent weights are matrices.
+            def valid_vector(values):
+                return (isinstance(values,list) and bool(values) and
+                        all(type(v) in (int,float) and isfinite(v) and v>0 for v in values))
+            def valid_matrix(values):
+                return (isinstance(values,list) and len(values)==self.reps and
+                        all(valid_vector(row) for row in values))
+            f=self.options["feature_weights"]
+            e=self.options["interaction_weights"]
+            if not ((valid_vector(f) and valid_vector(e)) or
+                    (valid_matrix(f) and valid_matrix(e))):
+                raise ValueError("both weights must be finite positive vectors or both must be matrices with one row per repetition")
         if set(self.options)!=keys:
             raise ValueError(f"{self.kind} options must contain exactly {sorted(keys)}")
         if self.kind=="angle":
@@ -164,6 +181,15 @@ class Config(Model):
             for a,b in self.map.entanglement:
                 if a==b or min(a,b)<0 or max(a,b)>=self.n_qubits:
                     raise ValueError("invalid entanglement edge")
+        if "feature_weights" in self.map.options:
+            if self.map.entanglement!="linear" or self.map.layout is not None or self.n_features!=self.n_qubits or self.n_qubits<2:
+                raise ValueError("weighted RZZ maps currently require linear entanglement and one feature per qubit")
+            f=self.map.options["feature_weights"]
+            e=self.map.options["interaction_weights"]
+            f_rows=f if isinstance(f[0],list) else [f]
+            e_rows=e if isinstance(e[0],list) else [e]
+            if any(len(row)!=self.n_features for row in f_rows) or any(len(row)!=self.n_qubits-1 for row in e_rows):
+                raise ValueError("each weight row must match feature and linear-edge counts")
         for p in self.kernel.observables:
             if len(p)!=self.n_qubits or set(p)-set("IXYZ"):
                 raise ValueError("observables must be n_qubits Pauli strings")

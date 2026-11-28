@@ -59,7 +59,12 @@ class FeatureMap:
             params=list(base.parameters)
             if len(params)!=self.n_qubits:
                 raise ValueError("this Pauli map does not encode every qubit parameter")
-        for _ in range(cfg.reps):
+        for rep in range(cfg.reps):
+            feature_weights=cfg.options.get("feature_weights")
+            interaction_weights=cfg.options.get("interaction_weights")
+            if feature_weights is not None and isinstance(feature_weights[0],list):
+                feature_weights=feature_weights[rep]
+                interaction_weights=interaction_weights[rep]
             for row in self.layout:
                 vals=[0 if i is None else self.params[i] for i in row]
                 if cfg.kind!="angle":
@@ -70,10 +75,16 @@ class FeatureMap:
                         qc.h(q)
                     if i is not None:
                         for axis in cfg.options["axes"]:
-                            getattr(qc,f"r{axis}")(vals[q],q)
-                for a,b in self.edges():
+                            weights=feature_weights
+                            angle=vals[q] if weights is None or weights[i]==1.0 else weights[i]*vals[q]
+                            getattr(qc,f"r{axis}")(angle,q)
+                for edge_index,(a,b) in enumerate(self.edges()):
                     if cfg.options["gate"]=="rzz":
-                        qc.rzz(vals[a]*vals[b],a,b)
+                        weights=interaction_weights
+                        angle=vals[a]*vals[b]
+                        if weights is not None and weights[edge_index]!=1.0:
+                            angle=weights[edge_index]*angle
+                        qc.rzz(angle,a,b)
                     else:
                         getattr(qc,cfg.options["gate"])(a,b)
         return qc
