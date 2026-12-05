@@ -1,0 +1,32 @@
+{
+  "rule": "highest validation AP per split; first grid candidate wins ties",
+  "splits": {
+    "split_0": {
+      "split": "split_0",
+      "trial": 0,
+      "feature_key": "11a9a97d13e92db438781dbb95921d3b6d925e0d0f2acc396c3d902e1064c084",
+      "shrinkage": 0.0,
+      "fit_seconds": 0.0007662000134587288,
+      "score_seconds": 0.005731899989768863,
+      "val_ap": 0.8957172335983111
+    },
+    "split_1": {
+      "split": "split_1",
+      "trial": 1,
+      "feature_key": "521638d23cd8dc16aa2a11ada3e966ee45333864fdd0d4c74d623b993cd1ba13",
+      "shrinkage": 0.01,
+      "fit_seconds": 0.002075799973681569,
+      "score_seconds": 0.006282400107011199,
+      "val_ap": 0.8655638565888849
+    },
+    "split_2": {
+      "split": "split_2",
+      "trial": 0,
+      "feature_key": "354bffb0d39ebef4f23ec6443312e32a5dfe76e24e583b2d8cc6492d02efcd44",
+      "shrinkage": 0.0,
+      "fit_seconds": 0.0014921000692993402,
+      "score_seconds": 0.004006900126114488,
+      "val_ap": 0.8049053347018229
+    }
+  }
+}

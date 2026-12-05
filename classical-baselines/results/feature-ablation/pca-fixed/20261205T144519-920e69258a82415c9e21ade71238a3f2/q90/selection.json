@@ -1,0 +1,29 @@
+{
+  "rule": "freeze the component counts selected by validation AP for C30",
+  "splits": {
+    "split_0": {
+      "n_components": 29,
+      "feature_key": "ab5fc1cf09d860d03b1ad93606ca426ac4e684cbf0b25dcb747877a832d1af46",
+      "classical_baseline": {
+        "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\results\\test\\pca-reconstruction-feature-ablation\\inputs\\classical-baseline-scores\\pca_recon__split0.npz",
+        "sha256": "aaf48b608bea0530975f488825cd2c9f6a50bafa2c7daa0cd1769fb6584b0350"
+      }
+    },
+    "split_1": {
+      "n_components": 4,
+      "feature_key": "6d0f6f919b709d966e9955c93cd072bd5b133b7b713ab177355cbd4f38d843b6",
+      "classical_baseline": {
+        "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\results\\test\\pca-reconstruction-feature-ablation\\inputs\\classical-baseline-scores\\pca_recon__split1.npz",
+        "sha256": "0c8d792393ef511d855013452b1358f6ed207737c2c8863bcd97016d884b87d2"
+      }
+    },
+    "split_2": {
+      "n_components": 29,
+      "feature_key": "bb9c852bcf4b49cb02237b44de2477bf47af0d67b12f3ee317ce755b3e6692e0",
+      "classical_baseline": {
+        "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\results\\test\\pca-reconstruction-feature-ablation\\inputs\\classical-baseline-scores\\pca_recon__split2.npz",
+        "sha256": "76c17f8dd39102577953563e3095db10e8aebe11b301684ed4dfaa2c04e0ba77"
+      }
+    }
+  }
+}

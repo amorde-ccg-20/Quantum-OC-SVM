@@ -1,0 +1,65 @@
+{
+  "rule": "highest validation AP per representation and split; first listed candidate wins ties",
+  "selected": [
+    {
+      "representation": "q90",
+      "split": "split_0",
+      "n_components": 58,
+      "source": "new_fit",
+      "fit_seconds": 0.009804400149732828,
+      "val_ap": 0.8868713710619454,
+      "val_pr_auc": 0.8862777875732075,
+      "scores": "scores/trials/q90/split_0-k58-val.npz"
+    },
+    {
+      "representation": "q90",
+      "split": "split_1",
+      "n_components": 8,
+      "source": "new_fit",
+      "fit_seconds": 0.1320603999774903,
+      "val_ap": 0.855534251558111,
+      "val_pr_auc": 0.8547648732447284,
+      "scores": "scores/trials/q90/split_1-k8-val.npz"
+    },
+    {
+      "representation": "q90",
+      "split": "split_2",
+      "n_components": 87,
+      "source": "new_fit",
+      "fit_seconds": 0.01705650007352233,
+      "val_ap": 0.8006516248112455,
+      "val_pr_auc": 0.7967616207925051,
+      "scores": "scores/trials/q90/split_2-k87-val.npz"
+    },
+    {
+      "representation": "c30-plus-q90",
+      "split": "split_0",
+      "n_components": 73,
+      "source": "new_fit",
+      "fit_seconds": 0.017139399889856577,
+      "val_ap": 0.88368813001024,
+      "val_pr_auc": 0.8830574239914957,
+      "scores": "scores/trials/c30-plus-q90/split_0-k73-val.npz"
+    },
+    {
+      "representation": "c30-plus-q90",
+      "split": "split_1",
+      "n_components": 10,
+      "source": "new_fit",
+      "fit_seconds": 0.023114199982956052,
+      "val_ap": 0.8580211309100237,
+      "val_pr_auc": 0.8573198454562349,
+      "scores": "scores/trials/c30-plus-q90/split_1-k10-val.npz"
+    },
+    {
+      "representation": "c30-plus-q90",
+      "split": "split_2",
+      "n_components": 116,
+      "source": "new_fit",
+      "fit_seconds": 0.017406899947673082,
+      "val_ap": 0.7806069602818325,
+      "val_pr_auc": 0.7783631253036116,
+      "scores": "scores/trials/c30-plus-q90/split_2-k116-val.npz"
+    }
+  ]
+}

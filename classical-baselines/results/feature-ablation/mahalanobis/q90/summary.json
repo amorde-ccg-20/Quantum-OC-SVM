@@ -1,0 +1,133 @@
+{
+  "selection": {
+    "rule": "highest validation AP per split; first grid candidate wins ties",
+    "splits": {
+      "split_0": {
+        "split": "split_0",
+        "trial": 0,
+        "feature_key": "11a9a97d13e92db438781dbb95921d3b6d925e0d0f2acc396c3d902e1064c084",
+        "shrinkage": 0.0,
+        "fit_seconds": 0.0007662000134587288,
+        "score_seconds": 0.005731899989768863,
+        "val_ap": 0.8957172335983111
+      },
+      "split_1": {
+        "split": "split_1",
+        "trial": 1,
+        "feature_key": "521638d23cd8dc16aa2a11ada3e966ee45333864fdd0d4c74d623b993cd1ba13",
+        "shrinkage": 0.01,
+        "fit_seconds": 0.002075799973681569,
+        "score_seconds": 0.006282400107011199,
+        "val_ap": 0.8655638565888849
+      },
+      "split_2": {
+        "split": "split_2",
+        "trial": 0,
+        "feature_key": "354bffb0d39ebef4f23ec6443312e32a5dfe76e24e583b2d8cc6492d02efcd44",
+        "shrinkage": 0.0,
+        "fit_seconds": 0.0014921000692993402,
+        "score_seconds": 0.004006900126114488,
+        "val_ap": 0.8049053347018229
+      }
+    }
+  },
+  "splits": [
+    {
+      "split": "split_0",
+      "n_features": 90,
+      "n_train": 200,
+      "n_test": 550,
+      "n_fraud": 50,
+      "feature_key": "11a9a97d13e92db438781dbb95921d3b6d925e0d0f2acc396c3d902e1064c084",
+      "model": "model-split_0.joblib",
+      "shrinkage": 0.0,
+      "fit_seconds": 0.0006349000614136457,
+      "val_score_seconds": 0.004211899824440479,
+      "val_ap": 0.8957172335983111,
+      "val_pr_auc": 0.8952820397800821,
+      "val_roc_auc": 0.9633999999999999,
+      "val_p_at_50": 0.82,
+      "val_scores": "scores/split_0-val.npz",
+      "test_score_seconds": 0.004079099977388978,
+      "test_ap": 0.7676305790590239,
+      "test_pr_auc": 0.7561382745376327,
+      "test_roc_auc": 0.94724,
+      "test_p_at_50": 0.84,
+      "test_scores": "scores/split_0-test.npz"
+    },
+    {
+      "split": "split_1",
+      "n_features": 90,
+      "n_train": 200,
+      "n_test": 550,
+      "n_fraud": 50,
+      "feature_key": "521638d23cd8dc16aa2a11ada3e966ee45333864fdd0d4c74d623b993cd1ba13",
+      "model": "model-split_1.joblib",
+      "shrinkage": 0.01,
+      "fit_seconds": 0.0010847998782992363,
+      "val_score_seconds": 0.005408899858593941,
+      "val_ap": 0.8655638565888849,
+      "val_pr_auc": 0.8649190594323213,
+      "val_roc_auc": 0.9413199999999999,
+      "val_p_at_50": 0.8,
+      "val_scores": "scores/split_1-val.npz",
+      "test_score_seconds": 0.004541200120002031,
+      "test_ap": 0.7991615319932132,
+      "test_pr_auc": 0.7982199484883058,
+      "test_roc_auc": 0.9312400000000001,
+      "test_p_at_50": 0.74,
+      "test_scores": "scores/split_1-test.npz"
+    },
+    {
+      "split": "split_2",
+      "n_features": 90,
+      "n_train": 200,
+      "n_test": 550,
+      "n_fraud": 50,
+      "feature_key": "354bffb0d39ebef4f23ec6443312e32a5dfe76e24e583b2d8cc6492d02efcd44",
+      "model": "model-split_2.joblib",
+      "shrinkage": 0.0,
+      "fit_seconds": 0.0029242997989058495,
+      "val_score_seconds": 0.007073499960824847,
+      "val_ap": 0.8049053347018229,
+      "val_pr_auc": 0.8026398536193173,
+      "val_roc_auc": 0.9424399999999999,
+      "val_p_at_50": 0.8,
+      "val_scores": "scores/split_2-val.npz",
+      "test_score_seconds": 0.008067799964919686,
+      "test_ap": 0.8557850949616321,
+      "test_pr_auc": 0.8546668630755037,
+      "test_roc_auc": 0.9473599999999999,
+      "test_p_at_50": 0.84,
+      "test_scores": "scores/split_2-test.npz"
+    }
+  ],
+  "comparison": [
+    {
+      "model": "iqp",
+      "n_features": 90,
+      "mean_val_ap": 0.8553954749630064,
+      "sd_val_ap": 0.046251997080814025,
+      "mean_val_pr_auc": 0.8542803176105735,
+      "sd_val_pr_auc": 0.04722849547491221,
+      "mean_val_roc_auc": 0.9490533333333332,
+      "sd_val_roc_auc": 0.01243719153721342,
+      "mean_val_p_at_50": 0.8066666666666666,
+      "sd_val_p_at_50": 0.011547005383792462,
+      "mean_test_ap": 0.8075257353379565,
+      "sd_test_ap": 0.044668496635771875,
+      "mean_test_pr_auc": 0.8030083620338141,
+      "sd_test_pr_auc": 0.04943852109467246,
+      "mean_test_roc_auc": 0.9419466666666666,
+      "sd_test_roc_auc": 0.009272439448890014,
+      "mean_test_p_at_50": 0.8066666666666666,
+      "sd_test_p_at_50": 0.05773502691896256
+    }
+  ],
+  "cache": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\cache\\iqp-mahalanobis-120",
+  "mean_test_ap": 0.8075257353379565,
+  "mean_test_pr_auc": 0.8030083620338141,
+  "mean_test_roc_auc": 0.9419466666666666,
+  "mean_test_p_at_50": 0.8066666666666666,
+  "seconds": 3.047248699935153
+}
