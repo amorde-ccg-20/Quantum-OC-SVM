@@ -1,0 +1,44 @@
+{
+  "rule": "highest validation AP per split; first grid candidate wins ties",
+  "splits": {
+    "split_0": {
+      "split": "split_0",
+      "trial": 0,
+      "feature_key": "ab5fc1cf09d860d03b1ad93606ca426ac4e684cbf0b25dcb747877a832d1af46",
+      "shrinkage": 0.0,
+      "fit_seconds": 0.10514330002479255,
+      "score_seconds": 0.013442199910059571,
+      "val_ap": 0.8954345208549386,
+      "classical_baseline": {
+        "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\.worktrees\\submission-rzz\\classical-baselines\\results\\scores\\mahalanobis__split0.npz",
+        "sha256": "59194a1b085244f5e4514156e2c5895384a2e6ee5edf6661a0f78d6e897168ec"
+      }
+    },
+    "split_1": {
+      "split": "split_1",
+      "trial": 5,
+      "feature_key": "6d0f6f919b709d966e9955c93cd072bd5b133b7b713ab177355cbd4f38d843b6",
+      "shrinkage": 0.2,
+      "fit_seconds": 0.045588500099256635,
+      "score_seconds": 0.008477300172671676,
+      "val_ap": 0.8671093944300731,
+      "classical_baseline": {
+        "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\.worktrees\\submission-rzz\\classical-baselines\\results\\scores\\mahalanobis__split1.npz",
+        "sha256": "54670b76f226d3c7abdf79f8f899699b8782e282a19d0515e1f6a9ce51a6939c"
+      }
+    },
+    "split_2": {
+      "split": "split_2",
+      "trial": 1,
+      "feature_key": "bb9c852bcf4b49cb02237b44de2477bf47af0d67b12f3ee317ce755b3e6692e0",
+      "shrinkage": 0.01,
+      "fit_seconds": 0.03460010001435876,
+      "score_seconds": 0.012786900158971548,
+      "val_ap": 0.7674998155617212,
+      "classical_baseline": {
+        "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\.worktrees\\submission-rzz\\classical-baselines\\results\\scores\\mahalanobis__split2.npz",
+        "sha256": "b87d3449557c8ad8d8696c9efd0acc8df41dd2e2e5566423aad4874c26992af8"
+      }
+    }
+  }
+}

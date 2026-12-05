@@ -1,0 +1,147 @@
+{
+  "source": {
+    "repository": "amorde-ccg-20/QML-workspace",
+    "branch": "feature-ablation",
+    "commit": "9552257b7c27b8bcb971f91460c14d5ad98dff61"
+  },
+  "feature_map": {
+    "kind": "projected IQP",
+    "n_qubits": 30,
+    "observables_per_qubit": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "bandwidth": 0.1,
+    "reps": 3,
+    "projected_kernel_gamma": 0.05,
+    "preprocessing": "classical columns from submission split; IQP expectations standardized on training rows"
+  },
+  "inputs": {
+    "0": {
+      "file": "inputs/ab5fc1cf09d860d03b1ad93606ca426ac4e684cbf0b25dcb747877a832d1af46.npz",
+      "sha256": "1bd268e6305de65acc6f3927f6cc74f67da535bb0ba02a98c209d04eca091de5",
+      "feature_key": "ab5fc1cf09d860d03b1ad93606ca426ac4e684cbf0b25dcb747877a832d1af46"
+    },
+    "1": {
+      "file": "inputs/6d0f6f919b709d966e9955c93cd072bd5b133b7b713ab177355cbd4f38d843b6.npz",
+      "sha256": "ccd5fb09c7c1a0930c206ec094858d3f46240a6eaa493f7190b7e7175b44c2f3",
+      "feature_key": "6d0f6f919b709d966e9955c93cd072bd5b133b7b713ab177355cbd4f38d843b6"
+    },
+    "2": {
+      "file": "inputs/bb9c852bcf4b49cb02237b44de2477bf47af0d67b12f3ee317ce755b3e6692e0.npz",
+      "sha256": "63bc9b3edd218371451884412fac6ebd72ea0df21a2bc8118396276e4a3c5630",
+      "feature_key": "bb9c852bcf4b49cb02237b44de2477bf47af0d67b12f3ee317ce755b3e6692e0"
+    }
+  },
+  "experiments": [
+    {
+      "key": "mahalanobis_q90",
+      "model": "mahalanobis",
+      "representation": "Q90",
+      "n_features": 90,
+      "archive": "mahalanobis/q90",
+      "splits": {
+        "0": {
+          "shrinkage": 0.0
+        },
+        "1": {
+          "shrinkage": 0.01
+        },
+        "2": {
+          "shrinkage": 0.0
+        }
+      }
+    },
+    {
+      "key": "pca_recon_q90_fixed",
+      "model": "pca_recon",
+      "representation": "Q90",
+      "n_features": 90,
+      "archive": "pca-fixed/20261205T144519-920e69258a82415c9e21ade71238a3f2/q90",
+      "splits": {
+        "0": {
+          "n_components": 29
+        },
+        "1": {
+          "n_components": 4
+        },
+        "2": {
+          "n_components": 29
+        }
+      }
+    },
+    {
+      "key": "pca_recon_q90_sweep",
+      "model": "pca_recon",
+      "representation": "Q90",
+      "n_features": 90,
+      "archive": "pca-component-sweep/20261205T150342-8abc45a41b1846388f3878d8b0dd380b",
+      "splits": {
+        "0": {
+          "n_components": 58
+        },
+        "1": {
+          "n_components": 8
+        },
+        "2": {
+          "n_components": 87
+        }
+      }
+    },
+    {
+      "key": "mahalanobis_cq120",
+      "model": "mahalanobis",
+      "representation": "CQ120",
+      "n_features": 120,
+      "archive": "mahalanobis/c30-plus-q90",
+      "splits": {
+        "0": {
+          "shrinkage": 0.0
+        },
+        "1": {
+          "shrinkage": 0.2
+        },
+        "2": {
+          "shrinkage": 0.01
+        }
+      }
+    },
+    {
+      "key": "pca_recon_cq120_fixed",
+      "model": "pca_recon",
+      "representation": "CQ120",
+      "n_features": 120,
+      "archive": "pca-fixed/20261205T144519-920e69258a82415c9e21ade71238a3f2/c30-plus-q90",
+      "splits": {
+        "0": {
+          "n_components": 29
+        },
+        "1": {
+          "n_components": 4
+        },
+        "2": {
+          "n_components": 29
+        }
+      }
+    },
+    {
+      "key": "pca_recon_cq120_sweep",
+      "model": "pca_recon",
+      "representation": "CQ120",
+      "n_features": 120,
+      "archive": "pca-component-sweep/20261205T150342-8abc45a41b1846388f3878d8b0dd380b",
+      "splits": {
+        "0": {
+          "n_components": 73
+        },
+        "1": {
+          "n_components": 10
+        },
+        "2": {
+          "n_components": 116
+        }
+      }
+    }
+  ]
+}

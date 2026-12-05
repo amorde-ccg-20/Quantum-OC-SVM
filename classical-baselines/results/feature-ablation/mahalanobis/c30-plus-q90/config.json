@@ -1,0 +1,68 @@
+{
+  "path": "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\configs\\test\\projected_kernel\\iqp-mahalanobis-120.yaml",
+  "config": {
+    "validation_cache": "../../../results/validation/projected-kernel/iqp/20261124T072930-bf7f38b5fabf42328d3eed1b76f29aeb/kernel-cache",
+    "test_cache": "../../../cache/iqp-projected-test-cpu",
+    "baseline_scores": "../../../.worktrees/submission-rzz/classical-baselines/results/scores",
+    "cache": "../../../cache/iqp-mahalanobis-120",
+    "output": "../../../runs/iqp-mahalanobis-120",
+    "splits": [
+      {
+        "id": "split_0",
+        "data": "../../../data/split_0/split_0.npz",
+        "validation_key": "e26c40c866d4b067b1d6ede447ee7f8d8d99497e5096285a41e4af459e47dd2d",
+        "test_key": "abbe7cf5ee5e336c95de4851df9feba7c744becd1e33617c61d21dba663a1f8a"
+      },
+      {
+        "id": "split_1",
+        "data": "../../../data/split_1/split_1.npz",
+        "validation_key": "b4564b75885beee13f7bc3bc14edc97afeb7b7dc9cce0667b1f90de93df52d40",
+        "test_key": "200232ca68d4a9c4a8022cefd3f9e9cf6439dd2a549cb987f3b44b58ff805ed5"
+      },
+      {
+        "id": "split_2",
+        "data": "../../../data/split_2/split_2.npz",
+        "validation_key": "d50cd975752ee61a38edf2c9ce1108a00b3ce7335ac66d95c5a67ce5d671a8e1",
+        "test_key": "620d69bb516e5390a87aea2e72c30ece12767d0800b520ed6e792c0663d1ed9c"
+      }
+    ]
+  },
+  "log_interval_seconds": 120.0,
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "qiskit": "2.5.1",
+    "qiskit-aer": "0.17.2"
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "f53aa9911ceaeba65bad4125af2d7f51f94e50697c37abafc790dd0d8163f153",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "3a8c87ed959e71cf98463ea3d59efdb3057e8e6f1a9703a98716327e2cc0f8b1",
+    "quantum/maps.py": "c6ad5397418eb8fe86747a661be1af5238e2c384ef3d62b3b8b51f39f29139d4",
+    "classical/__init__.py": "0e8f52315635d25fe31a6b02012122251089ab553170daa008d37e8f56ebe9d1",
+    "classical/evaluation.py": "6972239a5be488feb7c9232304152adf48c2a6ae7edb74f9a3ae17d33a48066a",
+    "classical/mahalanobis.py": "b08784b19f2f99b468ce4574e656d66fa585a040505ad9258b6b9df4b0636e2e",
+    "classical/ocsvm.py": "db3008615196d2295b11d97d5eb4dac6b33423ef87aa4bf45eea893b7b89078c",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "0631c1e377d0454b67e2cad3b5096f0499240caba62e5333a6c03b6fbe96db7f",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/benchmark_iqp_rep_bw.py": "3bb64901fec6db620fc82f9cd166644e00474c7d22168467ad0c2864280adf14",
+    "experiments/cpu_preflight.py": "265a97e549a1f1ed1990858787be59eca6761b2667b5f5458ad12917cdd8faa3",
+    "experiments/direct_tn.py": "404355481bf93477f8eea8f63394fd457d7ee1831fefba681d93ee13282d6aab",
+    "experiments/fast_gpu.py": "348acbf98ba6d7e3455cf99279de99432ba1bdda44043c92bcd65d1a9b9dc515",
+    "experiments/feature_learning.py": "e7915ce7786ec8e509f4563fa08c591760e921a0cfec0a989884bd53b5eaff92",
+    "experiments/gpu_preflight.py": "f00ca9d743a2be0f0d7e5fda9bc772ff48b6b99e5a1459e5bf55b16515a84a2a",
+    "experiments/noisy_tn.py": "e3c51ba92f52cc63ecf874c3250ad696f10d8142533cdac8333f8ca734019490",
+    "experiments/run.py": "3e2720f6dd5833471e4685adbf4d45af85c366770fe873c033152e549acc40f6",
+    "experiments/run_guarded_gpu.py": "71459c8da028c26bbff6025d8cfb4914530b37dcfd04d23fc887040c80ff8b5c",
+    "experiments/run_iqp_mahalanobis.py": "8396395c6e48c3da050f17f0097f1cd04fead7a0200a5e29bed2f31832fdb5a4",
+    "experiments/run_test.py": "c605e98df0ca2bb9b02672ed3ec9ca418b1a5fe1793859a69a2a8669b18dcaf5",
+    "experiments/test_noisy_gpu.py": "720b0ba6033f997c27f3ee59c8ca8f036c6211e77a24d266c6f38cf71bd0266e",
+    "experiments/test_selected_gpu.py": "f981e127663b56bf8bd57d78ab89532008570d0cefc1e747216df6acc8601881"
+  }
+}

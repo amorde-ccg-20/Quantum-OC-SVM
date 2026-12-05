@@ -1,0 +1,10 @@
+representation,split,k,frauds_in_top_50,test_precision_at_50
+C30,split_0,29,41,0.82
+C30,split_1,4,34,0.68
+C30,split_2,29,43,0.86
+Q90,split_0,58,42,0.84
+Q90,split_1,8,33,0.66
+Q90,split_2,87,42,0.84
+CQ120,split_0,73,42,0.84
+CQ120,split_1,10,34,0.68
+CQ120,split_2,116,42,0.84
