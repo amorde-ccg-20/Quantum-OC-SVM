@@ -1,0 +1,89 @@
+{
+  "dataset_id": "653d5831913779449e092b33a3a9f72c7885fe8d1fc3682ac3538f31f7049719",
+  "model": "pca",
+  "splits": {
+    "split_0": {
+      "scores_sha256": "f63fefabf3075d023292787fcef8a76b7a2edb744db6f7631b6af576ce4defb2",
+      "artifacts": {
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\pca\\split_0\\model.joblib": "46152295b37c0b7abe2cbe0702289aad7a47027c5da601c5ea764cce7feccafa"
+      },
+      "selection_sha256": "015780ccf5b2439352028d9ce2703d10413de28cb29850405a868b5afe0058f8",
+      "seeds": [
+        0
+      ],
+      "selected_parameters": {
+        "n_components": 29
+      }
+    },
+    "split_1": {
+      "scores_sha256": "216eacf54a901028d8cbfb675983f8356846af2be94e2a77203eb03ef27cc370",
+      "artifacts": {
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\pca\\split_1\\model.joblib": "4cc535d039a9eca1c97eb295e5801454537f89439177d94d7830aec486a4d850"
+      },
+      "selection_sha256": "015780ccf5b2439352028d9ce2703d10413de28cb29850405a868b5afe0058f8",
+      "seeds": [
+        0
+      ],
+      "selected_parameters": {
+        "n_components": 4
+      }
+    },
+    "split_2": {
+      "scores_sha256": "2afb760ea4418b89983ab91e8fc66da52f1ac34ba88c8663ce72ea255bd7c9a0",
+      "artifacts": {
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\pca\\split_2\\model.joblib": "cf234749479964dc975f295ed210da02143b026e2b3d05bc7fd0c3a76a7f883e"
+      },
+      "selection_sha256": "015780ccf5b2439352028d9ce2703d10413de28cb29850405a868b5afe0058f8",
+      "seeds": [
+        0
+      ],
+      "selected_parameters": {
+        "n_components": 29
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "qiskit": "2.5.1",
+    "qiskit-aer": "0.17.2"
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "f53aa9911ceaeba65bad4125af2d7f51f94e50697c37abafc790dd0d8163f153",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "3a8c87ed959e71cf98463ea3d59efdb3057e8e6f1a9703a98716327e2cc0f8b1",
+    "quantum/maps.py": "c6ad5397418eb8fe86747a661be1af5238e2c384ef3d62b3b8b51f39f29139d4",
+    "classical/__init__.py": "0e8f52315635d25fe31a6b02012122251089ab553170daa008d37e8f56ebe9d1",
+    "classical/autoencoder.py": "f6fde7c45cb21766c4e5b414cba7723ed8fab28f9daa208b314f53a6c84c0bcf",
+    "classical/evaluation.py": "3767b2609a32b69dc344181181543f3f47dce47bffff20e371300986bece13f8",
+    "classical/mahalanobis.py": "b08784b19f2f99b468ce4574e656d66fa585a040505ad9258b6b9df4b0636e2e",
+    "classical/ocsvm.py": "db3008615196d2295b11d97d5eb4dac6b33423ef87aa4bf45eea893b7b89078c",
+    "classical/pca_reconstruction.py": "7227215422608369a678749fe5e2d82f9febacbfbe224740d53486a1de63e5eb",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "0631c1e377d0454b67e2cad3b5096f0499240caba62e5333a6c03b6fbe96db7f",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/benchmark_iqp_rep_bw.py": "3bb64901fec6db620fc82f9cd166644e00474c7d22168467ad0c2864280adf14",
+    "experiments/cpu_preflight.py": "265a97e549a1f1ed1990858787be59eca6761b2667b5f5458ad12917cdd8faa3",
+    "experiments/direct_tn.py": "404355481bf93477f8eea8f63394fd457d7ee1831fefba681d93ee13282d6aab",
+    "experiments/fast_gpu.py": "348acbf98ba6d7e3455cf99279de99432ba1bdda44043c92bcd65d1a9b9dc515",
+    "experiments/feature_learning.py": "e7915ce7786ec8e509f4563fa08c591760e921a0cfec0a989884bd53b5eaff92",
+    "experiments/gpu_preflight.py": "f00ca9d743a2be0f0d7e5fda9bc772ff48b6b99e5a1459e5bf55b16515a84a2a",
+    "experiments/noisy_tn.py": "e3c51ba92f52cc63ecf874c3250ad696f10d8142533cdac8333f8ca734019490",
+    "experiments/prepare_test_data.py": "c6488ed5399747975ed3b27e1b36a706b104e1d1ee631b12bdc83b1aba11c96e",
+    "experiments/report_pca_precision.py": "a4447bbffd5d7c32d450258af8218eb82ccc6cfa77c7a8be30a09e99b0f552f8",
+    "experiments/run.py": "3e2720f6dd5833471e4685adbf4d45af85c366770fe873c033152e549acc40f6",
+    "experiments/run_guarded_gpu.py": "71459c8da028c26bbff6025d8cfb4914530b37dcfd04d23fc887040c80ff8b5c",
+    "experiments/run_iqp_mahalanobis.py": "794ebd256a7b64049f614038956ece32afa23fac5bf72f6d0d39f9e2ef9a62b1",
+    "experiments/run_iqp_pca.py": "6b0f28118c13c883d9c114e51b921f1c36e7e2954bdd0473b57bcbcf66026b59",
+    "experiments/run_iqp_pca_sweep.py": "2ac926f74555eba1cb2b38ad307c71d36f118cd4d5676667c2c57475fe74f610",
+    "experiments/run_prevalence.py": "67a7fcae5c575632a4512552f17b730c3eb6b50b26e5ffb355fc22ea81c64aaf",
+    "experiments/run_test.py": "e20be06b6f66ea994a2379d8911d1a61ebc4ee3f41618496b525c99c2ec20eb0",
+    "experiments/test_noisy_gpu.py": "720b0ba6033f997c27f3ee59c8ca8f036c6211e77a24d266c6f38cf71bd0266e",
+    "experiments/test_selected_gpu.py": "f981e127663b56bf8bd57d78ab89532008570d0cefc1e747216df6acc8601881"
+  }
+}

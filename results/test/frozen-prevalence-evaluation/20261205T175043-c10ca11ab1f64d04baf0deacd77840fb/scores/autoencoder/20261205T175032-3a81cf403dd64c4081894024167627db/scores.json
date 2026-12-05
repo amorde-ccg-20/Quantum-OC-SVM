@@ -1,0 +1,123 @@
+{
+  "dataset_id": "653d5831913779449e092b33a3a9f72c7885fe8d1fc3682ac3538f31f7049719",
+  "model": "autoencoder",
+  "splits": {
+    "split_0": {
+      "scores_sha256": "c8d2abd00fc3d81f9b29225d4065f2ce3902d0acbfda8c5b2c4d0749053288c9",
+      "artifacts": {
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_0\\seed_0.pt": "8edb3eed6a0a44b85d420989bd2f7b3628d5b6527ecf812519e6a8c14900613d",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_0\\seed_1.pt": "747925c48ae8cb477061fc9ddca73d09d444e63be105c2320022d47601eaed4c",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_0\\seed_2.pt": "8bae05108f85895845ba98768d8703207ae58ec0cb90589adc9889b07457f2f4",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_0\\seed_3.pt": "68a6028f962267e68307aed8aded9164bdedf405bd4d9ffa0062d1c6b9ae7f8f",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_0\\seed_4.pt": "69d04f79de67fbe9919784d80760d17a9f9d6a4d959508a5954e37cd7ab846fa"
+      },
+      "selection_sha256": "50de9b6e8a9b7ba036763954e06e4ae7d4efeaf1bec145e450f442efe1ad561d",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selected_parameters": {
+        "bottleneck": 2,
+        "epochs": 10000,
+        "hidden": 0,
+        "weight_decay": 0.0
+      }
+    },
+    "split_1": {
+      "scores_sha256": "76fec4d201b340c1daaa36205c4b8791ceaf85f94d1cad02e1b964c5efb5c3c7",
+      "artifacts": {
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_1\\seed_0.pt": "28613bb99f134ce9c3a3f2f56f0f9801bec7c11aade1815b04ad11c032b8bba2",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_1\\seed_1.pt": "5529102e0b82299d59777f702e6889a0627023336cb9f3e5d58cba4a6d555950",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_1\\seed_2.pt": "da42c4cdd05dd8c9f4121d2995e6dbe89ca4cab7154e30a2042cd47c62963eb2",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_1\\seed_3.pt": "b67988ae59840f2c9f36718a29f08cc9ee70f617210bf5f47087f39deddcf2e4",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_1\\seed_4.pt": "9664c6011fc5a1dcaaf28cf8da41513e57e4c82676b8750bc3ebb2958035ce77"
+      },
+      "selection_sha256": "50de9b6e8a9b7ba036763954e06e4ae7d4efeaf1bec145e450f442efe1ad561d",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selected_parameters": {
+        "bottleneck": 4,
+        "epochs": 10000,
+        "hidden": 0,
+        "weight_decay": 0.0
+      }
+    },
+    "split_2": {
+      "scores_sha256": "95c4ef71cd8901f51e93a4cc12c8e9c5804e07b4d850cd212a14f79292004fb3",
+      "artifacts": {
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_2\\seed_0.pt": "f90482955a5da40490d81accabd4aa0ae96ff90914c855b6f20bf35c37ad7ba6",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_2\\seed_1.pt": "fefed15cc93857c08dd17d67d537c70d4420d96a88f3f0c62a92ace8756988d0",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_2\\seed_2.pt": "14ba85f01121b013bfb5a80c35eb2a42216049c4b7381dd611d949979a6d1894",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_2\\seed_3.pt": "1449d0296e298389059aba695a066d3fcf108966d55d8f51027ef3982ab8bd90",
+        "C:\\Users\\amnal\\OneDrive\\Desktop\\sem3\\QML\\Project\\runs\\prevalence\\artifacts\\autoencoder\\split_2\\seed_4.pt": "7d60cda04d6600d4a87b1b903c1346645746482d37177e52286a5e0976c91570"
+      },
+      "selection_sha256": "50de9b6e8a9b7ba036763954e06e4ae7d4efeaf1bec145e450f442efe1ad561d",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "selected_parameters": {
+        "bottleneck": 16,
+        "epochs": 10000,
+        "hidden": 0,
+        "weight_decay": 0.0
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.8.0",
+    "qiskit": "2.5.1",
+    "qiskit-aer": "0.17.2",
+    "torch": "2.15.0+cpu"
+  },
+  "code": {
+    "quantum/__init__.py": "58d60704f63fba914d61730519d6756c59e181b04e6add3279d0cebc564759dc",
+    "quantum/backends.py": "0c86c522b3e2a7591ee9ec62e52b1df21f96e5e9b07e7940c10a9169c1e19252",
+    "quantum/config.py": "f53aa9911ceaeba65bad4125af2d7f51f94e50697c37abafc790dd0d8163f153",
+    "quantum/encoding.py": "b11fa40d541dc47de05809e2fd0dc6c769fcb38215a741b5c38538f5f57f54fe",
+    "quantum/kernels.py": "3a8c87ed959e71cf98463ea3d59efdb3057e8e6f1a9703a98716327e2cc0f8b1",
+    "quantum/maps.py": "c6ad5397418eb8fe86747a661be1af5238e2c384ef3d62b3b8b51f39f29139d4",
+    "classical/__init__.py": "0e8f52315635d25fe31a6b02012122251089ab553170daa008d37e8f56ebe9d1",
+    "classical/autoencoder.py": "f6fde7c45cb21766c4e5b414cba7723ed8fab28f9daa208b314f53a6c84c0bcf",
+    "classical/evaluation.py": "3767b2609a32b69dc344181181543f3f47dce47bffff20e371300986bece13f8",
+    "classical/mahalanobis.py": "b08784b19f2f99b468ce4574e656d66fa585a040505ad9258b6b9df4b0636e2e",
+    "classical/ocsvm.py": "db3008615196d2295b11d97d5eb4dac6b33423ef87aa4bf45eea893b7b89078c",
+    "classical/pca_reconstruction.py": "7227215422608369a678749fe5e2d82f9febacbfbe224740d53486a1de63e5eb",
+    "utils/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "utils/cache.py": "a53f7f19944fb9c0bee13c6a9b569ea7a31b6d0228626d5d62b70d5de88b6d00",
+    "utils/config.py": "193401e91b285dc08e481cd0dcc1651de821b01adc605b819e0990323198c238",
+    "utils/logs.py": "0631c1e377d0454b67e2cad3b5096f0499240caba62e5333a6c03b6fbe96db7f",
+    "experiments/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "experiments/benchmark_iqp_rep_bw.py": "3bb64901fec6db620fc82f9cd166644e00474c7d22168467ad0c2864280adf14",
+    "experiments/cpu_preflight.py": "265a97e549a1f1ed1990858787be59eca6761b2667b5f5458ad12917cdd8faa3",
+    "experiments/direct_tn.py": "404355481bf93477f8eea8f63394fd457d7ee1831fefba681d93ee13282d6aab",
+    "experiments/fast_gpu.py": "348acbf98ba6d7e3455cf99279de99432ba1bdda44043c92bcd65d1a9b9dc515",
+    "experiments/feature_learning.py": "e7915ce7786ec8e509f4563fa08c591760e921a0cfec0a989884bd53b5eaff92",
+    "experiments/gpu_preflight.py": "f00ca9d743a2be0f0d7e5fda9bc772ff48b6b99e5a1459e5bf55b16515a84a2a",
+    "experiments/noisy_tn.py": "e3c51ba92f52cc63ecf874c3250ad696f10d8142533cdac8333f8ca734019490",
+    "experiments/prepare_test_data.py": "c6488ed5399747975ed3b27e1b36a706b104e1d1ee631b12bdc83b1aba11c96e",
+    "experiments/report_pca_precision.py": "a4447bbffd5d7c32d450258af8218eb82ccc6cfa77c7a8be30a09e99b0f552f8",
+    "experiments/run.py": "3e2720f6dd5833471e4685adbf4d45af85c366770fe873c033152e549acc40f6",
+    "experiments/run_guarded_gpu.py": "71459c8da028c26bbff6025d8cfb4914530b37dcfd04d23fc887040c80ff8b5c",
+    "experiments/run_iqp_mahalanobis.py": "794ebd256a7b64049f614038956ece32afa23fac5bf72f6d0d39f9e2ef9a62b1",
+    "experiments/run_iqp_pca.py": "6b0f28118c13c883d9c114e51b921f1c36e7e2954bdd0473b57bcbcf66026b59",
+    "experiments/run_iqp_pca_sweep.py": "2ac926f74555eba1cb2b38ad307c71d36f118cd4d5676667c2c57475fe74f610",
+    "experiments/run_prevalence.py": "67a7fcae5c575632a4512552f17b730c3eb6b50b26e5ffb355fc22ea81c64aaf",
+    "experiments/run_test.py": "e20be06b6f66ea994a2379d8911d1a61ebc4ee3f41618496b525c99c2ec20eb0",
+    "experiments/test_noisy_gpu.py": "720b0ba6033f997c27f3ee59c8ca8f036c6211e77a24d266c6f38cf71bd0266e",
+    "experiments/test_selected_gpu.py": "f981e127663b56bf8bd57d78ab89532008570d0cefc1e747216df6acc8601881"
+  }
+}

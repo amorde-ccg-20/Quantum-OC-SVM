@@ -1,0 +1,5 @@
+{"time": "2026-12-05T17:49:48.630217+00:00", "event": "stage", "stage": "Scoring the prevalence union with Mahalanobis C30", "status": "started", "seconds": 4.499917849898338e-06}
+{"time": "2026-12-05T17:49:48.649242+00:00", "event": "union_scores", "split": "split_0", "transactions": 110}
+{"time": "2026-12-05T17:49:48.664245+00:00", "event": "union_scores", "split": "split_1", "transactions": 110}
+{"time": "2026-12-05T17:49:48.682372+00:00", "event": "union_scores", "split": "split_2", "transactions": 110}
+{"time": "2026-12-05T17:49:48.682372+00:00", "event": "stage", "stage": "Scoring the prevalence union with Mahalanobis C30", "status": "completed", "seconds": 0.05233639990910888}

@@ -1,0 +1,5 @@
+{"time": "2026-12-05T17:50:26.575614+00:00", "event": "stage", "stage": "Scoring the prevalence union with PCA reconstruction C30", "status": "started", "seconds": 5.400041118264198e-06}
+{"time": "2026-12-05T17:50:26.606170+00:00", "event": "union_scores", "split": "split_0", "transactions": 110}
+{"time": "2026-12-05T17:50:26.632169+00:00", "event": "union_scores", "split": "split_1", "transactions": 110}
+{"time": "2026-12-05T17:50:26.659170+00:00", "event": "union_scores", "split": "split_2", "transactions": 110}
+{"time": "2026-12-05T17:50:26.660455+00:00", "event": "stage", "stage": "Scoring the prevalence union with PCA reconstruction C30", "status": "completed", "seconds": 0.08504180004820228}

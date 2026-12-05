@@ -1,0 +1,5 @@
+{"time": "2026-12-05T17:50:32.409578+00:00", "event": "stage", "stage": "Scoring the prevalence union with Autoencoder C30", "status": "started", "seconds": 3.300141543149948e-06}
+{"time": "2026-12-05T17:50:36.475772+00:00", "event": "union_scores", "split": "split_0", "transactions": 110}
+{"time": "2026-12-05T17:50:36.509179+00:00", "event": "union_scores", "split": "split_1", "transactions": 110}
+{"time": "2026-12-05T17:50:36.541152+00:00", "event": "union_scores", "split": "split_2", "transactions": 110}
+{"time": "2026-12-05T17:50:36.541742+00:00", "event": "stage", "stage": "Scoring the prevalence union with Autoencoder C30", "status": "completed", "seconds": 4.132021800149232}

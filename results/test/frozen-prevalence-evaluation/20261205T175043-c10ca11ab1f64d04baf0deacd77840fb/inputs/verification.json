@@ -1,0 +1,50 @@
+{
+  "raw_md5": "e90efcb83d69faf99fcab8b0255024de",
+  "original_raw_md5_matches": false,
+  "original_unique_ids": 3831,
+  "overlap": 0,
+  "original_arrays_verified": true,
+  "manifests": {
+    "T10": "cbb06f277ba678d323a5bcd6145546bcd3b26bc08aea7016c34450f12b384e3a",
+    "T15": "1cadc71145adc81f63e3dd76882a7c390530f5a4ffa5ee4756152b9945df0d7c",
+    "T20": "4e07b6f1d7cff379644ed3645ce83685312b014677899fbe70285b69ca3384c6",
+    "union": "918e949531ba8ec1f38fb20a339ac20ada3841c8a2b92dd3711638df0406f8ff"
+  },
+  "preprocessing": {
+    "preproc_split0_kall.json": "fb5791e0eb90a59ce621e2fbd2fe85ada9b760faac816a27a37467fd3333357e",
+    "preproc_split1_kall.json": "eca80d0e6036b6e56202ae56b4779b08d6e70679a7c76fe571c4b66ca9888aae",
+    "preproc_split2_kall.json": "d942624e2221f4b46da1b351e036ba5f76d27437593f221dad73304ac1030cb4"
+  },
+  "conditions": {
+    "T10": {
+      "test_size": 100,
+      "fraud_count": 10
+    },
+    "T15": {
+      "test_size": 100,
+      "fraud_count": 15
+    },
+    "T20": {
+      "test_size": 100,
+      "fraud_count": 20
+    },
+    "union": {
+      "test_size": 110,
+      "fraud_count": 20
+    }
+  },
+  "outputs": {
+    "T10/split_0/split_0.npz": "452b6cff2f985502b39ba328cec8db3bca73d1af34919e1ca98c493dd220f4a0",
+    "T15/split_0/split_0.npz": "49a30d195623d38542b06653063f2323d0ac398d02690bbfd9651e0a04637a0e",
+    "T20/split_0/split_0.npz": "5338d7d6fdcfe6bf4e34b3d1fb4eb43c8e715dd046efd252dda1fd199637bb9f",
+    "union/split_0/split_0.npz": "a27c0b580440d58724e118b8b110dd3415045bc29e3761d0664f2c76361d37a9",
+    "T10/split_1/split_1.npz": "23a8d77d1d613932e8acf0309ef5296cd5683c37ee28dc07226e9028dbf91b5d",
+    "T15/split_1/split_1.npz": "44daefce33ad3c32a25e207798fda3331eb1de2536fc24745b9d29bc8af84a44",
+    "T20/split_1/split_1.npz": "c71a8612931b1b6a460cb18a2c9d7bbede243cfa353f080a735f8a7f9d063a70",
+    "union/split_1/split_1.npz": "62fc8c23fa10762a0de07ed362c547045037f5a1ad1c0ef47326f5adf40d3bf8",
+    "T10/split_2/split_2.npz": "cfc4ca1a39e4ecbc7f6e4ce9cd6fd40acfae5f8ec9bb54ef877b3acb1f86e6a4",
+    "T15/split_2/split_2.npz": "5464661e5d96d1ed4debfd0a9b09b538ca3440fc68ab6171b8958e99b7a2c65e",
+    "T20/split_2/split_2.npz": "54d06b1a3708f63db21da2882020d6e4c89f064c03bcfde0d7c12dd12c3423ff",
+    "union/split_2/split_2.npz": "8d9415941d6705367686a1eff012272173ead471a7c44a9ee0949b1c43b06dd7"
+  }
+}
