@@ -1,0 +1,55 @@
+{
+  "model": "mahalanobis",
+  "label": "Mahalanobis (shrinkage)",
+  "family": "Gaussian density (extra)",
+  "description": "Squared Mahalanobis distance to the normal-data mean; covariance shrunk towards a scaled identity (200 samples, 30 features).",
+  "grid_axes": {
+    "shrinkage": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      "ledoit_wolf"
+    ]
+  },
+  "n_configs": 11,
+  "seeds": [
+    0
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "shrinkage": 0.0
+      },
+      "val_ap": 0.904659363883273,
+      "tune_seconds": 0.00555508304387331,
+      "fit_seconds": 6.51670852676034e-05,
+      "score_seconds": 0.00037008291110396385
+    },
+    "1": {
+      "params": {
+        "shrinkage": 0.05
+      },
+      "val_ap": 0.8598518271633807,
+      "tune_seconds": 0.005532665993086994,
+      "fit_seconds": 5.195802077651024e-05,
+      "score_seconds": 0.00038287497591227293
+    },
+    "2": {
+      "params": {
+        "shrinkage": 0.0
+      },
+      "val_ap": 0.8475210189200778,
+      "tune_seconds": 0.005438709049485624,
+      "fit_seconds": 5.40419714525342e-05,
+      "score_seconds": 0.0003711659228429198
+    }
+  }
+}

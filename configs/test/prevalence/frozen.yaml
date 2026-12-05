@@ -1,0 +1,11 @@
+data: ../../../runs/prevalence/data
+output: ../../../runs/prevalence
+classical_artifacts: ../../../runs/prevalence/artifacts
+s6:
+  frozen_config: ../iqp-map/iqp-learning/iqp-s6-best-test-cpu.yaml
+  training_results: ../../../results/validation/iqp-training/independent-reps/optimizer-sweep/s6-lr20-it40/20261128T095433-a486097ec55d49c3ac04552117a08188/results.csv
+  training_cache: ../../../cache/iqp-projected-independent-reps-cpu
+ry-rzz:
+  frozen_config: ../projected_kernel/rzz-projected-test-cpu.yaml
+  training_results: ../../../results/validation/projected-kernel/rzz/20261123T145220-9e793fe271bd49dda75852ebb63d67aa/summary.json
+  training_cache: ../../../cache/rzz-projected-cpu-training

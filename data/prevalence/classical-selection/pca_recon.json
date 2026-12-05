@@ -1,0 +1,58 @@
+{
+  "model": "pca_recon",
+  "label": "PCA reconstruction",
+  "family": "linear reconstruction (extra)",
+  "description": "Project onto top-k principal components of normal data; score = squared reconstruction error. The linear counterpart of the autoencoder.",
+  "grid_axes": {
+    "n_components": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      26,
+      28,
+      29
+    ]
+  },
+  "n_configs": 14,
+  "seeds": [
+    0
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "n_components": 29
+      },
+      "val_ap": 0.8943594811465831,
+      "tune_seconds": 0.008291790960356593,
+      "fit_seconds": 0.0002532909857109189,
+      "score_seconds": 0.00019558402709662914
+    },
+    "1": {
+      "params": {
+        "n_components": 4
+      },
+      "val_ap": 0.8410850950882882,
+      "tune_seconds": 0.008081250009126961,
+      "fit_seconds": 0.0002499590627849102,
+      "score_seconds": 0.00018045795150101185
+    },
+    "2": {
+      "params": {
+        "n_components": 29
+      },
+      "val_ap": 0.8298777823157117,
+      "tune_seconds": 0.008145582978613675,
+      "fit_seconds": 0.00025345897302031517,
+      "score_seconds": 0.00022745796013623476
+    }
+  }
+}

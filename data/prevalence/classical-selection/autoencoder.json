@@ -1,0 +1,76 @@
+{
+  "model": "autoencoder",
+  "label": "Autoencoder",
+  "family": "neural network (required)",
+  "description": "Fully connected autoencoder trained on legitimate transactions (Adam, full batch, MSE). Fraud score = per-transaction reconstruction error. hidden=0: 30-k-30 (tanh); hidden=64: 30-64-k-64-30 (ELU).",
+  "grid_axes": {
+    "bottleneck": [
+      2,
+      4,
+      8,
+      16,
+      24
+    ],
+    "hidden": [
+      0,
+      64
+    ],
+    "weight_decay": [
+      0.0,
+      0.001
+    ],
+    "epochs": [
+      300,
+      1000,
+      3000,
+      10000
+    ]
+  },
+  "n_configs": 80,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection_rule": "highest mean validation AP, ties -> first in grid",
+  "splits": {
+    "0": {
+      "params": {
+        "bottleneck": 2,
+        "epochs": 10000,
+        "hidden": 0,
+        "weight_decay": 0.0
+      },
+      "val_ap": 0.9016250700251531,
+      "tune_seconds": 237.58216929098126,
+      "fit_seconds": 0.9317910086130723,
+      "score_seconds": 0.00012656657490879298
+    },
+    "1": {
+      "params": {
+        "bottleneck": 4,
+        "epochs": 10000,
+        "hidden": 0,
+        "weight_decay": 0.0
+      },
+      "val_ap": 0.8650899615655984,
+      "tune_seconds": 238.1029548329534,
+      "fit_seconds": 0.9115107835968956,
+      "score_seconds": 0.0001407167874276638
+    },
+    "2": {
+      "params": {
+        "bottleneck": 16,
+        "epochs": 10000,
+        "hidden": 0,
+        "weight_decay": 0.0
+      },
+      "val_ap": 0.7389564566991705,
+      "tune_seconds": 241.87396966607776,
+      "fit_seconds": 0.9599120252067224,
+      "score_seconds": 0.000166199984960258
+    }
+  }
+}

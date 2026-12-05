@@ -12,7 +12,7 @@ from classical import Config as SvmConfig, SVM, ap, pr_auc
 from classical.ocsvm import array
 from experiments.run import Model, code, disjoint, ids, test_matrix as load_test_matrix
 from quantum import Config as QuantumConfig
-from utils.cache import Cache, key
+from utils.cache import Cache, digest, key
 from utils.logs import Log, versions
 
 
@@ -59,6 +59,19 @@ def load_reference(split, cfg, root):
     return svm, {"train": train, "train_ids": train_ids, "val_ids": val_ids}
 
 
+def score_split(split, cfg, root, cache, log, runtime, reference, projection=None):
+    svm, data = reference
+    identity = {"reference": split.reference, **runtime}
+    arrays = {}
+    if projection is not None:
+        arrays["ref"] = projection
+        identity["training_projection"] = digest(projection)
+    matrix, y, test_ids, test_key = load_test_matrix(
+        split, cfg, cfg.quantum, root, cache, log, key(identity, {}), arrays, data
+    )
+    return svm.score(matrix), y, test_ids, test_key
+
+
 def run(path, log_interval=120.0):
     path = Path(path).resolve()
     root = path.parent
@@ -70,12 +83,10 @@ def run(path, log_interval=120.0):
     log.write("config.json", {"config": cfg.model_dump(mode="json"), **runtime})
     rows = []
     with log.stage("Evaluating frozen models on test sets"):
-        for i, (split, (svm, data)) in enumerate(zip(cfg.splits, references, strict=True)):
-            reference_key = key({"reference": split.reference, **runtime}, {})
-            matrix, y, test_ids, test_key = load_test_matrix(
-                split, cfg, cfg.quantum, root, cache, log, reference_key, {}, data
+        for i, (split, reference) in enumerate(zip(cfg.splits, references, strict=True)):
+            scores, y, test_ids, test_key = score_split(
+                split, cfg, root, cache, log, runtime, reference
             )
-            scores = svm.score(matrix)
             score_path = log.arrays(f"scores/{i}-test.npz", ids=test_ids, labels=y, scores=scores)
             row = {
                 "split": split.id, "n_test": len(y), "n_fraud": int(y.sum()),
