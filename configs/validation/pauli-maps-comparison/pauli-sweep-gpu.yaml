@@ -1,0 +1,55 @@
+# Reproduce the validation grid archived under results/validation/pauli-maps-comparison/.
+# Use experiments.fast_gpu for exact direct GPU contraction.
+source: quantum
+quantum: ../../quantum.yaml
+quantum_grid:
+  n_features: [30]
+  n_qubits: [30]
+  scale.kind: [none]
+  scale.clip: [false]
+  scale.bandwidth: [0.5]
+  map.kind: [pauli]
+  map.reps: [1]
+  map.entanglement: [linear]
+  map.options:
+    - alpha: 2.0
+      paulis: [Z, XX]
+    - alpha: 2.0
+      paulis: [Z, YY]
+    - alpha: 2.0
+      paulis: [Z, XX, YY, ZZ]
+  backend.kind: [aer]
+  backend.method: [tensor_network]
+  backend.batch: [1]
+  backend.mode: [exact]
+  backend.shots: [null]
+  backend.noise: [[]]
+  backend.options:
+    - device: GPU
+      precision: double
+      n_qubits: 30
+      max_parallel_threads: 1
+      max_parallel_experiments: 1
+  kernel.kind: [fidelity]
+  kernel.gamma: [null]
+  kernel.observables: [[]]
+svm:
+  nu: 0.05
+  tol: 0.001
+  max_iter: -1
+  shrinking: true
+  cache_size: 200.0
+svm_grid: {}
+splits:
+  - id: split_0
+    data: ../../../data/split_0/split_0.npz
+    matrices: null
+  - id: split_1
+    data: ../../../data/split_1/split_1.npz
+    matrices: null
+  - id: split_2
+    data: ../../../data/split_2/split_2.npz
+    matrices: null
+cache: ../../../cache/pauli-sweep-gpu
+output: ../../../runs/pauli-sweep-gpu
+test: false

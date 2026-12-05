@@ -1,5 +1,5 @@
 source: quantum
-quantum: ../quantum.yaml
+quantum: ../../quantum.yaml
 quantum_grid:
   n_features: [30]
   n_qubits: [30]

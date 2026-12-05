@@ -2,7 +2,7 @@
 # Feature map, encoding, projected gamma/observable order, SVM and splits are unchanged.
 # Exact noiseless Aer GPU tensor-network expectation values; run experiments.run.
 source: quantum
-quantum: ../quantum.yaml
+quantum: ../../quantum.yaml
 quantum_grid:
   n_features:
   - 30
