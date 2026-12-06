@@ -1,7 +1,8 @@
 # Frozen local Z+XX winner: 30 features/qubits, bandwidth 0.5, alpha 2,
 # one repetition, linear entanglement, OC-SVM nu 0.05. Loaded from archive.
 # Test-only robustness evaluation. No retraining, retuning or split changes.
-source_run: ../../results/20261120T130539-5b6c22d6c18c460599f9907a203a3b16
+source_config: ../test/pauli-test-gpu.yaml
+source_config_sha256: fd9cfd8905cc63f96c1ca028a7ee9f2d290870d29b60a9736a4e149e961bee37
 evaluation: frozen_models_test_only
 backend:
   engine: direct_density_tensor_network
