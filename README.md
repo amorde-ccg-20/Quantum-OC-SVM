@@ -79,23 +79,94 @@ Details and per-split selected hyperparameters: [`classical-baselines/`](classic
 
 ## Reproducing the results
 
-Python 3.12 or newer.
+### CPU quantum validation and frozen tests
 
 ```bash
-# quantum + SVM packages (Qiskit, Aer, scikit-learn, pydantic)
-pip install -e .
+python3.12 -m venv .venv-quantum
+QPY=.venv-quantum/bin/python
+"$QPY" -m pip install -e . "scikit-learn==1.8.0" "qiskit-aer==0.17.2" pandas
 
-# classical baselines (adds PyTorch)
-pip install -r classical-baselines/requirements.txt
+V=configs/validation
+for cfg in \
+  "$V"/q0-baseline/cpu*.yaml \
+  "$V"/zz-sweep/zz-sweep-cpu.yaml \
+  "$V"/input-encoding-sweep/input-encoding-sweep-cpu.yaml \
+  "$V"/iqp-sweep/iqp-sweep-cpu.yaml \
+  "$V"/iqp-sweep/iqp-learning/iqp-*-cpu.yaml \
+  "$V"/real-amp-sweep/real-amp-sweep-cpu.yaml
+do
+  "$QPY" -m experiments.run --config "$cfg"
+done
 
-# rebuild the classical-vs-quantum comparison from the committed scores
-python comparison/compare_models.py
-
-# re-run the classical baselines from scratch (about 15 minutes)
-python classical-baselines/baselines.py --force
+T=configs/test
+for cfg in q0-baseline-test rzz-test-cpu iqp-test-cpu real-amp-test-cpu \
+  iqp-map/iqp-learning/iqp-s6-best-test-cpu
+do
+  "$QPY" -m experiments.run_test --config "$T/$cfg.yaml"
+done
 ```
 
-Running the quantum experiments (validation sweeps, frozen test runs, GPU runs) is described in [`docs/running-quantum-experiments.md`](docs/running-quantum-experiments.md). `requirements.txt` pins the full environment used for development, including Jupyter. Among the frozen test models, the Pauli models used a GPU tensor-network backend and the others ran on CPU.
+### GPU quantum validation, frozen tests, and noisy tests
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install \
+  "numpy>=2,<3" "pydantic>=2,<3" "PyYAML>=6,<7" \
+  "qiskit>=2.1,<3" "qiskit-aer-gpu>=0.17,<0.19" \
+  "scikit-learn==1.9.1" "joblib>=1.5,<2"
+.venv/bin/python -m pip install --no-deps -e .
+bash scripts/setup-fast-gpu.sh
+
+for model in iqp rzz; do
+  bash gpu-python.sh -m experiments.run \
+    --config "configs/validation/projected-kernel/$model-projected-gpu.yaml"
+  bash gpu-python.sh -m experiments.run_test \
+    --config "configs/test/projected_kernel/$model-projected-test.yaml"
+done
+
+bash fast-gpu-python.sh -m experiments.fast_gpu \
+  --config configs/validation/pauli-maps-comparison/pauli-sweep-gpu.yaml
+bash gpu-python.sh -m experiments.run_test --config configs/test/pauli-test-gpu.yaml
+bash fast-gpu-python.sh -m experiments.test_noisy_gpu --config configs/noisy-sim/Pauli-noisy.yaml
+
+.venv-fast-gpu/bin/python -m pip install --no-deps "scikit-learn==1.8.0"
+for model in IQP RZZ; do
+  bash fast-gpu-python.sh -m experiments.test_noisy_gpu \
+    --config "configs/noisy-sim/$model-noisy.yaml"
+done
+```
+
+### Classical baselines, feature ablation, and projected CPU tests
+
+```bash
+python3.12 -m venv .venv-classical
+CPY=.venv-classical/bin/python
+"$CPY" -m pip install -e . -r classical-baselines/requirements.txt
+
+"$CPY" classical-baselines/baselines.py --force
+"$CPY" comparison/compare_models.py
+"$CPY" classical-baselines/feature_ablation.py --output runs/reproduced-feature-ablation
+
+for model in iqp rzz; do
+  "$CPY" -m experiments.run_test \
+    --config "configs/test/projected_kernel/$model-projected-test-cpu.yaml"
+done
+```
+
+### Fraud prevalence ablation
+
+```bash
+CREDITCARD_CSV=/path/to/creditcard.csv
+CLASSICAL_ARTIFACTS=/path/to/prepared/checkpoints
+
+"$CPY" -m experiments.prepare_test_data --raw "$CREDITCARD_CSV"
+"$QPY" -m experiments.run_prevalence score s6
+"$CPY" -m experiments.run_prevalence score ry-rzz
+"$CPY" -m experiments.run_prevalence score mahalanobis --classical-artifacts "$CLASSICAL_ARTIFACTS"
+"$QPY" -m experiments.run_prevalence score pca --classical-artifacts "$CLASSICAL_ARTIFACTS"
+"$CPY" -m experiments.run_prevalence score autoencoder --classical-artifacts "$CLASSICAL_ARTIFACTS"
+"$CPY" -m experiments.run_prevalence report
+```
 
 ## Limitations
 
